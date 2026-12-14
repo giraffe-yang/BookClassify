@@ -1,0 +1,20 @@
+{
+  "name": "book-classify",
+  "version": "2.0.0",
+  "description": "中國《中圖法 (CLC 第五版)》↔ 台灣《中文圖書分類法 (CCL 2007年版)》雙向轉換器，含複分規則合成引擎、000–999 個位數主表與高頻小數細目",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-standalone.mjs",
+    "test": "node --test test/converter.test.mjs"
+  },
+  "keywords": [
+    "library-classification",
+    "CLC",
+    "CCL",
+    "中圖法",
+    "中文圖書分類法",
+    "賴永祥分類法",
+    "圖書分類號"
+  ],
+  "license": "MIT"
+}

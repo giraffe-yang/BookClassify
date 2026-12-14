@@ -1,0 +1,2943 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "clcEdition": "中國圖書館分類法（第五版，CLC）",
+    "cclEdition": "中文圖書分類法（2007年版 / 賴永祥分類法，CCL）"
+  },
+  "clcMainClasses": [
+    { "code": "A", "name": "馬克思主義、列寧主義、毛澤東思想、鄧小平理論", "short": "馬列毛鄧" },
+    { "code": "B", "name": "哲學、宗教", "short": "哲學宗教" },
+    { "code": "C", "name": "社會科學總論", "short": "社科總論" },
+    { "code": "D", "name": "政治、法律", "short": "政治法律" },
+    { "code": "E", "name": "軍事", "short": "軍事" },
+    { "code": "F", "name": "經濟", "short": "經濟" },
+    { "code": "G", "name": "文化、科學、教育、體育", "short": "文教體育" },
+    { "code": "H", "name": "語言、文字", "short": "語言文字" },
+    { "code": "I", "name": "文學", "short": "文學" },
+    { "code": "J", "name": "藝術", "short": "藝術" },
+    { "code": "K", "name": "歷史、地理", "short": "歷史地理" },
+    { "code": "N", "name": "自然科學總論", "short": "自科總論" },
+    { "code": "O", "name": "數理科學和化學", "short": "數理化學" },
+    { "code": "P", "name": "天文學、地球科學", "short": "天文地學" },
+    { "code": "Q", "name": "生物科學", "short": "生物科學" },
+    { "code": "R", "name": "醫藥、衛生", "short": "醫藥衛生" },
+    { "code": "S", "name": "農業科學", "short": "農業科學" },
+    { "code": "T", "name": "工業技術", "short": "工業技術" },
+    { "code": "U", "name": "交通運輸", "short": "交通運輸" },
+    { "code": "V", "name": "航空、航太", "short": "航空航太" },
+    { "code": "X", "name": "環境科學、安全科學", "short": "環境安全" },
+    { "code": "Z", "name": "綜合性圖書", "short": "綜合圖書" }
+  ],
+  "cclMainClasses": [
+    { "code": "000", "prefix": "0", "name": "總類", "short": "總類" },
+    { "code": "100", "prefix": "1", "name": "哲學類", "short": "哲學" },
+    { "code": "200", "prefix": "2", "name": "宗教類", "short": "宗教" },
+    { "code": "300", "prefix": "3", "name": "科學類", "short": "自然科學" },
+    { "code": "400", "prefix": "4", "name": "應用科學類", "short": "應用科學" },
+    { "code": "500", "prefix": "5", "name": "社會科學類", "short": "社會科學" },
+    { "code": "600", "prefix": "6", "name": "中國史地", "short": "中國史地" },
+    { "code": "700", "prefix": "7", "name": "世界史地", "short": "世界史地" },
+    { "code": "800", "prefix": "8", "name": "語言文學類", "short": "語文文學" },
+    { "code": "900", "prefix": "9", "name": "藝術類", "short": "藝術" }
+  ],
+  "synonyms": [
+    ["電腦", "計算機", "计算机", "微機", "微机", "資訊", "信息"],
+    ["軟體", "軟件", "软件", "程式", "程序"],
+    ["硬體", "硬件"],
+    ["網路", "網絡", "网络", "網際網路", "互聯網", "互联网", "因特網"],
+    ["資料庫", "數據庫", "数据库"],
+    ["人工智慧", "人工智能", "AI", "機器學習", "机器学习", "深度學習", "深度学习"],
+    ["演算法", "算法"],
+    ["作業系統", "操作系統", "操作系统"],
+    ["程式語言", "程序設計語言", "编程语言", "編程語言"],
+    ["行銷", "營銷", "营销", "市場營銷", "市场营销"],
+    ["機率", "概率"],
+    ["微積分", "數學分析", "数学分析"],
+    ["邏輯", "論理", "逻辑"],
+    ["航太", "航天", "太空", "宇航"],
+    ["雷射", "激光"],
+    ["影片", "電影", "电影", "影視", "影视"],
+    ["漫畫", "動漫", "漫画", "动漫"],
+    ["國畫", "中國畫", "中国画", "水墨畫"],
+    ["中醫", "中國醫學", "中医", "汉医"],
+    ["烹飪", "廚藝", "料理", "飲食", "食譜", "食谱"],
+    ["旅遊", "旅行", "遊記", "游记", "觀光", "观光"],
+    ["計量", "統計", "统计"],
+    ["企業管理", "工商管理", "企管", "管理學", "管理学"],
+    ["漢語", "中文", "華語", "國語", "汉语"],
+    ["語法", "文法"],
+    ["朝鮮語", "韓語", "韩语", "韓國語"]
+  ],
+  "entries": [
+    {
+      "id": "a-main",
+      "clc": "A",
+      "clcName": "馬克思主義、列寧主義、毛澤東思想、鄧小平理論",
+      "ccl": "549.4",
+      "cclName": "共產主義、社會主義",
+      "altCcl": ["005", "147.6"],
+      "keywords": ["馬克思", "列寧", "毛澤東", "鄧小平", "馬列", "共產主義", "社會主義"],
+      "relation": "broad",
+      "note": "中圖法單獨列為 A 大類；台灣中文圖書分類法通常依內容分入 549.4（共產主義）、147.6（馬克思哲學）或 576（政黨）。"
+    },
+    {
+      "id": "ccl-005",
+      "clc": "D61",
+      "clcName": "中國革命和建設問題",
+      "ccl": "005",
+      "cclName": "革命文庫、中山思想",
+      "altClc": ["K25", "D691"],
+      "keywords": ["三民主義", "孫中山", "中山思想", "革命文庫", "國父"],
+      "relation": "related",
+      "note": "台灣 005 專列中山思想與革命文庫；中圖法多視性質歸入近代史 K25 或中國政治 D61/D691。"
+    },
+    {
+      "id": "b-main",
+      "clc": "B",
+      "clcName": "哲學、宗教",
+      "ccl": "100",
+      "cclName": "哲學總論",
+      "altCcl": ["200"],
+      "keywords": ["哲學", "宗教", "思想"],
+      "relation": "one-to-many",
+      "note": "中圖法將哲學（B0–B8）與宗教（B9）合併於 B 大類；台灣分為 100（哲學類）與 200（宗教類）。"
+    },
+    {
+      "id": "b0",
+      "clc": "B0",
+      "clcName": "哲學理論",
+      "ccl": "101",
+      "cclName": "哲學理論",
+      "altCcl": ["100", "160"],
+      "keywords": ["哲學概論", "哲學理論", "形上學", "認識論", "本體論"],
+      "relation": "exact"
+    },
+    {
+      "id": "b1",
+      "clc": "B1",
+      "clcName": "世界哲學",
+      "ccl": "119",
+      "cclName": "世界哲學史",
+      "altCcl": ["110"],
+      "keywords": ["世界哲學", "哲學史", "思想史"],
+      "relation": "exact"
+    },
+    {
+      "id": "b2",
+      "clc": "B2",
+      "clcName": "中國哲學",
+      "ccl": "120",
+      "cclName": "中國哲學總論",
+      "keywords": ["中國哲學", "國學思想", "中國思想史"],
+      "relation": "exact"
+    },
+    {
+      "id": "b22",
+      "clc": "B22",
+      "clcName": "先秦哲學",
+      "ccl": "121",
+      "cclName": "先秦哲學",
+      "keywords": ["先秦", "諸子百家", "春秋戰國哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b222",
+      "clc": "B222",
+      "clcName": "儒家",
+      "ccl": "121.2",
+      "cclName": "儒家",
+      "altCcl": ["097"],
+      "keywords": ["儒家", "孔子", "孟子", "論語", "儒學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b223",
+      "clc": "B223",
+      "clcName": "道家",
+      "ccl": "121.3",
+      "cclName": "道家",
+      "keywords": ["道家", "老子", "莊子", "道德經"],
+      "relation": "exact"
+    },
+    {
+      "id": "b224",
+      "clc": "B224",
+      "clcName": "墨家",
+      "ccl": "121.4",
+      "cclName": "墨家",
+      "keywords": ["墨家", "墨子"],
+      "relation": "exact"
+    },
+    {
+      "id": "b226",
+      "clc": "B226",
+      "clcName": "法家",
+      "ccl": "121.6",
+      "cclName": "法家",
+      "keywords": ["法家", "韓非子", "商鞅"],
+      "relation": "exact"
+    },
+    {
+      "id": "b234",
+      "clc": "B234",
+      "clcName": "漢代哲學",
+      "ccl": "122",
+      "cclName": "漢代哲學",
+      "keywords": ["漢代哲學", "董仲舒", "王充"],
+      "relation": "exact"
+    },
+    {
+      "id": "b235",
+      "clc": "B235",
+      "clcName": "魏晉南北朝哲學",
+      "ccl": "123",
+      "cclName": "魏晉六朝哲學",
+      "keywords": ["玄學", "魏晉哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b241",
+      "clc": "B241",
+      "clcName": "隋唐五代哲學",
+      "ccl": "124",
+      "cclName": "隋唐哲學",
+      "keywords": ["隋唐哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b244",
+      "clc": "B244",
+      "clcName": "宋元哲學",
+      "ccl": "125",
+      "cclName": "宋元哲學",
+      "keywords": ["理學", "宋明理學", "朱熹", "程頤"],
+      "relation": "exact"
+    },
+    {
+      "id": "b248",
+      "clc": "B248",
+      "clcName": "明代哲學",
+      "ccl": "126",
+      "cclName": "明代哲學",
+      "keywords": ["王陽明", "心學", "明代哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b249",
+      "clc": "B249",
+      "clcName": "清代哲學",
+      "ccl": "127",
+      "cclName": "清代哲學",
+      "keywords": ["清代哲學", "考據", "王夫之", "戴震"],
+      "relation": "exact"
+    },
+    {
+      "id": "b26",
+      "clc": "B26",
+      "clcName": "中國現代哲學",
+      "ccl": "128",
+      "cclName": "現代哲學",
+      "keywords": ["現代中國哲學", "新儒家"],
+      "relation": "exact"
+    },
+    {
+      "id": "b3",
+      "clc": "B3",
+      "clcName": "亞洲哲學",
+      "ccl": "130",
+      "cclName": "東方哲學",
+      "keywords": ["東方哲學", "亞洲哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b313",
+      "clc": "B313",
+      "clcName": "日本哲學",
+      "ccl": "131",
+      "cclName": "日本哲學",
+      "keywords": ["日本哲學", "京都學派"],
+      "relation": "exact"
+    },
+    {
+      "id": "b351",
+      "clc": "B351",
+      "clcName": "印度哲學",
+      "ccl": "137",
+      "cclName": "印度哲學",
+      "keywords": ["印度哲學", "吠陀", "瑜伽哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b5",
+      "clc": "B5",
+      "clcName": "歐洲哲學",
+      "ccl": "140",
+      "cclName": "西洋哲學",
+      "altClc": ["B7"],
+      "keywords": ["西方哲學", "西洋哲學", "歐陸哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b502",
+      "clc": "B502",
+      "clcName": "古代希臘、羅馬哲學",
+      "ccl": "141",
+      "cclName": "古代西洋哲學",
+      "keywords": ["希臘哲學", "柏拉圖", "亞里斯多德", "蘇格拉底"],
+      "relation": "exact"
+    },
+    {
+      "id": "b503",
+      "clc": "B503",
+      "clcName": "中世紀哲學",
+      "ccl": "142",
+      "cclName": "中世哲學",
+      "keywords": ["中世紀哲學", "經院哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b516",
+      "clc": "B516",
+      "clcName": "德國哲學",
+      "ccl": "147",
+      "cclName": "德國哲學",
+      "keywords": ["德國哲學", "康德", "黑格爾", "尼采", "海德格"],
+      "relation": "exact"
+    },
+    {
+      "id": "b561",
+      "clc": "B561",
+      "clcName": "英國哲學",
+      "ccl": "144",
+      "cclName": "英國哲學",
+      "keywords": ["英國哲學", "洛克", "休謨", "羅素"],
+      "relation": "exact"
+    },
+    {
+      "id": "b565",
+      "clc": "B565",
+      "clcName": "法國哲學",
+      "ccl": "146",
+      "cclName": "法國哲學",
+      "keywords": ["法國哲學", "笛卡兒", "沙特", "傅柯"],
+      "relation": "exact"
+    },
+    {
+      "id": "b712",
+      "clc": "B712",
+      "clcName": "美國哲學",
+      "ccl": "145",
+      "cclName": "美國哲學",
+      "keywords": ["美國哲學", "實用主義", "杜威"],
+      "relation": "exact"
+    },
+    {
+      "id": "b81",
+      "clc": "B81",
+      "clcName": "邏輯學（論理學）",
+      "ccl": "150",
+      "cclName": "論理學（邏輯學）",
+      "altClc": ["B80"],
+      "keywords": ["邏輯", "論理學", "形式邏輯", "思辨", "思維科學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b82",
+      "clc": "B82",
+      "clcName": "倫理學（道德哲學）",
+      "ccl": "190",
+      "cclName": "倫理學",
+      "keywords": ["倫理學", "道德", "人生哲學", "處世", "勵志"],
+      "relation": "exact"
+    },
+    {
+      "id": "b821",
+      "clc": "B821",
+      "clcName": "人生觀、人生哲學",
+      "ccl": "191",
+      "cclName": "人生哲學",
+      "altCcl": ["177.2"],
+      "keywords": ["人生哲學", "自我成長", "成功學", "勵志"],
+      "relation": "exact"
+    },
+    {
+      "id": "b83",
+      "clc": "B83",
+      "clcName": "美學",
+      "ccl": "180",
+      "cclName": "美學",
+      "keywords": ["美學", "審美", "藝術哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b84",
+      "clc": "B84",
+      "clcName": "心理學",
+      "ccl": "170",
+      "cclName": "心理學總論",
+      "keywords": ["心理學", "心靈", "認知心理", "心理諮商"],
+      "relation": "exact"
+    },
+    {
+      "id": "b842",
+      "clc": "B842",
+      "clcName": "心理過程與心理狀態",
+      "ccl": "176",
+      "cclName": "心理各論",
+      "keywords": ["認知", "情緒", "記憶", "知覺", "動機"],
+      "relation": "exact"
+    },
+    {
+      "id": "b844",
+      "clc": "B844",
+      "clcName": "發展心理學",
+      "ccl": "173",
+      "cclName": "發展心理學",
+      "keywords": ["兒童心理", "發展心理學", "青少年心理"],
+      "relation": "exact"
+    },
+    {
+      "id": "b845",
+      "clc": "B845",
+      "clcName": "生理心理學",
+      "ccl": "172",
+      "cclName": "生理心理學",
+      "keywords": ["生理心理學", "腦科學心理"],
+      "relation": "exact"
+    },
+    {
+      "id": "b848",
+      "clc": "B848",
+      "clcName": "個性心理學（人格心理學）",
+      "ccl": "173.7",
+      "cclName": "人格心理學",
+      "altCcl": ["177.2"],
+      "keywords": ["人格", "性格", "MBTI", "個性心理學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b849",
+      "clc": "B849",
+      "clcName": "應用心理學",
+      "ccl": "177",
+      "cclName": "應用心理學",
+      "altCcl": ["178"],
+      "keywords": ["應用心理學", "心理輔導", "諮商", "人際心理"],
+      "relation": "exact"
+    },
+    {
+      "id": "b9",
+      "clc": "B9",
+      "clcName": "宗教",
+      "ccl": "200",
+      "cclName": "宗教總論",
+      "keywords": ["宗教", "宗教學", "信仰"],
+      "relation": "exact"
+    },
+    {
+      "id": "b92",
+      "clc": "B92",
+      "clcName": "宗教理論與概況",
+      "ccl": "210",
+      "cclName": "比較宗教學",
+      "keywords": ["比較宗教學", "宗教哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "b93",
+      "clc": "B93",
+      "clcName": "神話與原始宗教",
+      "ccl": "280",
+      "cclName": "神話",
+      "keywords": ["神話", "希臘神話", "北歐神話", "傳說"],
+      "relation": "exact"
+    },
+    {
+      "id": "b94",
+      "clc": "B94",
+      "clcName": "佛教",
+      "ccl": "220",
+      "cclName": "佛教",
+      "keywords": ["佛教", "佛學", "禪宗", "金剛經", "心經", "大藏經"],
+      "relation": "exact"
+    },
+    {
+      "id": "b95",
+      "clc": "B95",
+      "clcName": "道教",
+      "ccl": "230",
+      "cclName": "道教",
+      "keywords": ["道教", "道藏", "民間信仰"],
+      "relation": "exact"
+    },
+    {
+      "id": "b96",
+      "clc": "B96",
+      "clcName": "伊斯蘭教",
+      "ccl": "250",
+      "cclName": "伊斯蘭教（回教）",
+      "keywords": ["伊斯蘭教", "回教", "古蘭經", "穆斯林"],
+      "relation": "exact"
+    },
+    {
+      "id": "b97",
+      "clc": "B97",
+      "clcName": "基督教",
+      "ccl": "240",
+      "cclName": "基督教",
+      "keywords": ["基督教", "天主教", "聖經", "神學", "新教"],
+      "relation": "exact"
+    },
+    {
+      "id": "b99",
+      "clc": "B99",
+      "clcName": "術數、迷信",
+      "ccl": "290",
+      "cclName": "術數、迷信、奇蹟",
+      "keywords": ["命理", "風水", "占星", "塔羅", "紫微斗數", "易經占卜", "術數"],
+      "relation": "exact"
+    },
+    {
+      "id": "c-main",
+      "clc": "C",
+      "clcName": "社會科學總論",
+      "ccl": "500",
+      "cclName": "社會科學總論",
+      "altCcl": ["540"],
+      "keywords": ["社會科學", "社科"],
+      "relation": "exact"
+    },
+    {
+      "id": "c8",
+      "clc": "C8",
+      "clcName": "統計學",
+      "ccl": "510",
+      "cclName": "統計學",
+      "altCcl": ["313.6"],
+      "keywords": ["統計", "統計學", "數據分析", "抽樣調查"],
+      "relation": "exact"
+    },
+    {
+      "id": "c91",
+      "clc": "C91",
+      "clcName": "社會學",
+      "ccl": "540",
+      "cclName": "社會學",
+      "keywords": ["社會學", "社會理論", "社會結構"],
+      "relation": "exact"
+    },
+    {
+      "id": "c912",
+      "clc": "C912",
+      "clcName": "社會結構與社會關係",
+      "ccl": "541",
+      "cclName": "社會學各論",
+      "altCcl": ["542"],
+      "keywords": ["人際關係", "社會心理", "社群", "社會階層"],
+      "relation": "exact"
+    },
+    {
+      "id": "c913",
+      "clc": "C913",
+      "clcName": "社會生活與社會問題",
+      "ccl": "548",
+      "cclName": "社會病理學與社會福利",
+      "altCcl": ["544"],
+      "keywords": ["婚姻家庭", "社會福利", "社工", "犯罪問題", "高齡化"],
+      "relation": "one-to-many",
+      "note": "婚姻與家庭類台灣歸入 544；社會問題與社工福利歸入 548。"
+    },
+    {
+      "id": "c92",
+      "clc": "C92",
+      "clcName": "人口學",
+      "ccl": "542.1",
+      "cclName": "人口學",
+      "keywords": ["人口學", "人口普查", "少子化"],
+      "relation": "exact"
+    },
+    {
+      "id": "c93",
+      "clc": "C93",
+      "clcName": "管理學",
+      "ccl": "494",
+      "cclName": "企業管理",
+      "altCcl": ["541.7"],
+      "keywords": ["管理學", "領導", "組織管理", "決策"],
+      "relation": "related",
+      "note": "中圖法 C93 為一般管理學（企業經濟管理另在 F27）；台灣管理學圖書多集中於 494。"
+    },
+    {
+      "id": "c95",
+      "clc": "C95",
+      "clcName": "民族學",
+      "ccl": "535",
+      "cclName": "民族學",
+      "altCcl": ["536"],
+      "keywords": ["民族學", "原住民", "文化人類學"],
+      "relation": "exact"
+    },
+    {
+      "id": "d-main",
+      "clc": "D",
+      "clcName": "政治、法律",
+      "ccl": "570",
+      "cclName": "政治總論",
+      "altCcl": ["580"],
+      "keywords": ["政治", "法律", "政法"],
+      "relation": "one-to-many",
+      "note": "中圖法政治（D0–D8）與法律（D9）合併為 D 大類；台灣分別為 570（政治）與 580（法律）。"
+    },
+    {
+      "id": "d0",
+      "clc": "D0",
+      "clcName": "政治理論",
+      "ccl": "571",
+      "cclName": "政治學各論",
+      "altCcl": ["570"],
+      "keywords": ["政治學", "民主", "國家理論", "政治哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "d035",
+      "clc": "D035",
+      "clcName": "國家行政管理（公共行政）",
+      "ccl": "572",
+      "cclName": "行政制度與公共行政",
+      "keywords": ["公共行政", "公共政策", "公務員", "政府治理"],
+      "relation": "exact"
+    },
+    {
+      "id": "d6",
+      "clc": "D6",
+      "clcName": "中國政治",
+      "ccl": "573",
+      "cclName": "中國政治制度",
+      "keywords": ["中國政治", "政治制度", "兩岸關係"],
+      "relation": "exact"
+    },
+    {
+      "id": "d7",
+      "clc": "D7",
+      "clcName": "各國政治",
+      "ccl": "574",
+      "cclName": "各國政治制度",
+      "keywords": ["各國政治", "比較政治", "美國政治", "歐洲政治"],
+      "relation": "exact"
+    },
+    {
+      "id": "d8",
+      "clc": "D8",
+      "clcName": "外交、國際關係",
+      "ccl": "578",
+      "cclName": "外交及國際關係",
+      "altClc": ["D5"],
+      "keywords": ["外交", "國際關係", "地緣政治", "國際組織", "聯合國"],
+      "relation": "exact"
+    },
+    {
+      "id": "d9",
+      "clc": "D9",
+      "clcName": "法律",
+      "ccl": "580",
+      "cclName": "法律總論",
+      "keywords": ["法律", "法學", "六法全書", "司法"],
+      "relation": "exact"
+    },
+    {
+      "id": "d90",
+      "clc": "D90",
+      "clcName": "法的理論（法理學）",
+      "ccl": "580.1",
+      "cclName": "法理學",
+      "keywords": ["法理學", "法學緒論", "法律哲學"],
+      "relation": "exact"
+    },
+    {
+      "id": "d911",
+      "clc": "D911",
+      "clcName": "憲法",
+      "ccl": "581",
+      "cclName": "憲法",
+      "keywords": ["憲法", "人權", "基本權利"],
+      "relation": "exact"
+    },
+    {
+      "id": "d912.1",
+      "clc": "D912.1",
+      "clcName": "行政法",
+      "ccl": "588",
+      "cclName": "行政法",
+      "keywords": ["行政法", "行政程序"],
+      "relation": "exact"
+    },
+    {
+      "id": "d913",
+      "clc": "D913",
+      "clcName": "民法",
+      "ccl": "584",
+      "cclName": "民法",
+      "keywords": ["民法", "債法", "物權", "親屬繼承", "契約法"],
+      "relation": "exact"
+    },
+    {
+      "id": "d913.99",
+      "clc": "D913.99",
+      "clcName": "商法",
+      "ccl": "587",
+      "cclName": "商法",
+      "altClc": ["D922.29"],
+      "keywords": ["商法", "公司法", "票據法", "智慧財產權法", "著作權法"],
+      "relation": "exact"
+    },
+    {
+      "id": "d914",
+      "clc": "D914",
+      "clcName": "刑法",
+      "ccl": "585",
+      "cclName": "刑法",
+      "keywords": ["刑法", "刑事責任", "犯罪學"],
+      "relation": "exact"
+    },
+    {
+      "id": "d915",
+      "clc": "D915",
+      "clcName": "訴訟法",
+      "ccl": "586",
+      "cclName": "訴訟法",
+      "keywords": ["民事訴訟", "刑事訴訟", "訴訟法", "證據法"],
+      "relation": "exact"
+    },
+    {
+      "id": "d92",
+      "clc": "D92",
+      "clcName": "中國法律",
+      "ccl": "582",
+      "cclName": "中國法規彙編",
+      "keywords": ["法規", "法令", "中國法律"],
+      "relation": "exact"
+    },
+    {
+      "id": "d99",
+      "clc": "D99",
+      "clcName": "國際法",
+      "ccl": "579",
+      "cclName": "國際法",
+      "keywords": ["國際法", "海洋法", "條約"],
+      "relation": "exact"
+    },
+    {
+      "id": "e-main",
+      "clc": "E",
+      "clcName": "軍事",
+      "ccl": "590",
+      "cclName": "軍事總論",
+      "keywords": ["軍事", "國防", "軍隊", "戰爭"],
+      "relation": "exact"
+    },
+    {
+      "id": "e8",
+      "clc": "E8",
+      "clcName": "戰略學、戰役學、戰術學",
+      "ccl": "592",
+      "cclName": "兵法與作戰",
+      "keywords": ["兵法", "孫子兵法", "戰略", "戰術"],
+      "relation": "exact"
+    },
+    {
+      "id": "e9",
+      "clc": "E9",
+      "clcName": "軍事技術",
+      "ccl": "595",
+      "cclName": "兵器與軍事工程",
+      "altClc": ["TJ"],
+      "keywords": ["武器", "兵器", "戰機", "軍艦", "坦克"],
+      "relation": "exact"
+    },
+    {
+      "id": "f-main",
+      "clc": "F",
+      "clcName": "經濟",
+      "ccl": "550",
+      "cclName": "經濟總論",
+      "altCcl": ["560", "490"],
+      "keywords": ["經濟", "經濟學", "商業", "財經"],
+      "relation": "one-to-many",
+      "note": "中圖法 F 大類涵蓋經濟、商學管理與財政金融；台灣分為 550（經濟）、560（財政金融）與 490（商學企管）。"
+    },
+    {
+      "id": "f0",
+      "clc": "F0",
+      "clcName": "經濟學",
+      "ccl": "551",
+      "cclName": "經濟學各論",
+      "altCcl": ["550"],
+      "keywords": ["個體經濟", "總體經濟", "宏觀經濟", "微觀經濟", "經濟學原理"],
+      "relation": "exact"
+    },
+    {
+      "id": "f1",
+      "clc": "F1",
+      "clcName": "世界各國經濟概況、經濟史、經濟地理",
+      "ccl": "552",
+      "cclName": "各國經濟制度及狀況",
+      "keywords": ["經濟史", "世界經濟", "各國經濟"],
+      "relation": "exact"
+    },
+    {
+      "id": "f23",
+      "clc": "F23",
+      "clcName": "會計",
+      "ccl": "495",
+      "cclName": "會計",
+      "keywords": ["會計", "財報", "財務報表", "審計", "簿記"],
+      "relation": "exact"
+    },
+    {
+      "id": "f24",
+      "clc": "F24",
+      "clcName": "勞動經濟",
+      "ccl": "556",
+      "cclName": "勞工問題",
+      "keywords": ["勞工", "勞動經濟", "工會", "就業", "職場"],
+      "relation": "exact"
+    },
+    {
+      "id": "f25",
+      "clc": "F25",
+      "clcName": "物資經濟（供應鏈與物流）",
+      "ccl": "494.5",
+      "cclName": "生產與物流管理",
+      "keywords": ["物流", "供應鏈", "倉儲", "採購"],
+      "relation": "exact"
+    },
+    {
+      "id": "f27",
+      "clc": "F27",
+      "clcName": "企業經濟",
+      "ccl": "494",
+      "cclName": "企業管理",
+      "altCcl": ["490"],
+      "keywords": ["企業管理", "公司治理", "創業", "商業模式", "MBA"],
+      "relation": "exact"
+    },
+    {
+      "id": "f272.92",
+      "clc": "F272.92",
+      "clcName": "企業勞動與人事管理",
+      "ccl": "494.3",
+      "cclName": "人事管理（人力資源）",
+      "keywords": ["人力資源", "HR", "人才管理", "績效考核"],
+      "relation": "exact"
+    },
+    {
+      "id": "f275",
+      "clc": "F275",
+      "clcName": "企業財務管理",
+      "ccl": "494.7",
+      "cclName": "財務管理",
+      "keywords": ["財務管理", "公司理財", "成本控制"],
+      "relation": "exact"
+    },
+    {
+      "id": "f3",
+      "clc": "F3",
+      "clcName": "農業經濟",
+      "ccl": "554",
+      "cclName": "土地與農業經濟",
+      "keywords": ["土地經濟", "農業經濟", "房地產經濟"],
+      "relation": "exact"
+    },
+    {
+      "id": "f4",
+      "clc": "F4",
+      "clcName": "工業經濟",
+      "ccl": "555",
+      "cclName": "工業經濟",
+      "keywords": ["產業經濟", "工業經濟", "製造業經濟"],
+      "relation": "exact"
+    },
+    {
+      "id": "f5",
+      "clc": "F5",
+      "clcName": "交通運輸經濟",
+      "ccl": "557",
+      "cclName": "交通及運輸",
+      "keywords": ["運輸經濟", "交通運輸", "航空運輸", "海運"],
+      "relation": "exact"
+    },
+    {
+      "id": "f7",
+      "clc": "F7",
+      "clcName": "貿易經濟",
+      "ccl": "558",
+      "cclName": "貿易",
+      "altCcl": ["496"],
+      "keywords": ["貿易", "商業", "零售", "批發"],
+      "relation": "one-to-many"
+    },
+    {
+      "id": "f713.5",
+      "clc": "F713.5",
+      "clcName": "市場營銷（行銷）",
+      "ccl": "496.5",
+      "cclName": "行銷管理",
+      "altCcl": ["497"],
+      "keywords": ["行銷", "品牌", "廣告", "數位行銷", "消費者行為", "業務銷售"],
+      "relation": "exact"
+    },
+    {
+      "id": "f713.36",
+      "clc": "F713.36",
+      "clcName": "電子商務",
+      "ccl": "496.58",
+      "cclName": "網路行銷與電子商務",
+      "altCcl": ["558.5"],
+      "keywords": ["電商", "電子商務", "網路購物", "跨境電商"],
+      "relation": "exact"
+    },
+    {
+      "id": "f74",
+      "clc": "F74",
+      "clcName": "國際貿易",
+      "ccl": "558.5",
+      "cclName": "國際貿易",
+      "keywords": ["國際貿易", "國貿", "關稅", "進出口"],
+      "relation": "exact"
+    },
+    {
+      "id": "f8",
+      "clc": "F8",
+      "clcName": "財政、金融",
+      "ccl": "560",
+      "cclName": "財政總論",
+      "altCcl": ["561", "563"],
+      "keywords": ["財政", "金融", "理財", "貨幣"],
+      "relation": "exact"
+    },
+    {
+      "id": "f81",
+      "clc": "F81",
+      "clcName": "財政、國家財政",
+      "ccl": "564",
+      "cclName": "公共理財",
+      "altCcl": ["567"],
+      "keywords": ["公共財政", "賦稅", "稅務", "預算", "國債"],
+      "relation": "exact"
+    },
+    {
+      "id": "f82",
+      "clc": "F82",
+      "clcName": "貨幣",
+      "ccl": "561",
+      "cclName": "金融與貨幣",
+      "keywords": ["貨幣", "匯率", "通貨膨脹", "央行", "加密貨幣"],
+      "relation": "exact"
+    },
+    {
+      "id": "f83",
+      "clc": "F83",
+      "clcName": "金融、銀行",
+      "ccl": "562",
+      "cclName": "銀行",
+      "altCcl": ["563"],
+      "keywords": ["銀行", "金融機構", "金融科技", "FinTech"],
+      "relation": "one-to-many"
+    },
+    {
+      "id": "f830.9",
+      "clc": "F830.9",
+      "clcName": "金融市場、投資與證券",
+      "ccl": "563.5",
+      "cclName": "投資與證券",
+      "keywords": ["股票", "投資", "理財", "基金", "期貨", "債券", "ETF", "證券"],
+      "relation": "exact"
+    },
+    {
+      "id": "f84",
+      "clc": "F84",
+      "clcName": "保險",
+      "ccl": "563.7",
+      "cclName": "保險",
+      "keywords": ["保險", "壽險", "精算", "風險管理"],
+      "relation": "exact"
+    },
+    {
+      "id": "g-main",
+      "clc": "G",
+      "clcName": "文化、科學、教育、體育",
+      "ccl": "520",
+      "cclName": "教育總論",
+      "altCcl": ["020", "890", "528.9"],
+      "keywords": ["文化", "教育", "新聞", "圖書館", "體育"],
+      "relation": "one-to-many",
+      "note": "中圖法 G 大類跨領域極廣：圖書館學歸台灣 020、教育歸 520、新聞歸 890、體育歸 528.9。"
+    },
+    {
+      "id": "g20",
+      "clc": "G20",
+      "clcName": "資訊與傳播理論",
+      "ccl": "541.83",
+      "cclName": "大眾傳播學",
+      "keywords": ["傳播學", "媒體研究", "大眾傳播", "自媒體"],
+      "relation": "exact"
+    },
+    {
+      "id": "g21",
+      "clc": "G21",
+      "clcName": "新聞學、新聞事業",
+      "ccl": "890",
+      "cclName": "新聞學",
+      "keywords": ["新聞學", "採訪寫作", "報紙", "記者"],
+      "relation": "exact"
+    },
+    {
+      "id": "g23",
+      "clc": "G23",
+      "clcName": "出版事業",
+      "ccl": "011",
+      "cclName": "圖書學與出版",
+      "altCcl": ["487.7"],
+      "keywords": ["出版", "編輯", "書店", "印刷出版"],
+      "relation": "exact"
+    },
+    {
+      "id": "g25",
+      "clc": "G25",
+      "clcName": "圖書館學、圖書館事業",
+      "ccl": "020",
+      "cclName": "圖書館學與資訊科學",
+      "keywords": ["圖書館學", "圖書分類", "編目", "資訊檢索", "參考服務"],
+      "relation": "exact"
+    },
+    {
+      "id": "g27",
+      "clc": "G27",
+      "clcName": "檔案學、檔案事業",
+      "ccl": "028",
+      "cclName": "檔案學",
+      "keywords": ["檔案學", "檔案管理", "文書管理"],
+      "relation": "exact"
+    },
+    {
+      "id": "g4",
+      "clc": "G4",
+      "clcName": "教育",
+      "ccl": "520",
+      "cclName": "教育總論",
+      "keywords": ["教育", "教育學", "教學", "學習方法"],
+      "relation": "exact"
+    },
+    {
+      "id": "g44",
+      "clc": "G44",
+      "clcName": "教育心理學",
+      "ccl": "521.1",
+      "cclName": "教育心理學",
+      "keywords": ["教育心理學", "學習心理"],
+      "relation": "exact"
+    },
+    {
+      "id": "g61",
+      "clc": "G61",
+      "clcName": "學前教育、幼兒教育",
+      "ccl": "523.2",
+      "cclName": "幼兒教育",
+      "keywords": ["幼教", "幼兒園", "蒙特梭利", "親子教養"],
+      "relation": "exact"
+    },
+    {
+      "id": "g62",
+      "clc": "G62",
+      "clcName": "初等教育",
+      "ccl": "523",
+      "cclName": "初等教育",
+      "keywords": ["小學教育", "國民小學", "初等教育"],
+      "relation": "exact"
+    },
+    {
+      "id": "g63",
+      "clc": "G63",
+      "clcName": "中等教育",
+      "ccl": "524",
+      "cclName": "中等教育",
+      "keywords": ["中學教育", "高中", "國中", "中等教育"],
+      "relation": "exact"
+    },
+    {
+      "id": "g64",
+      "clc": "G64",
+      "clcName": "高等教育",
+      "ccl": "525",
+      "cclName": "高等教育",
+      "keywords": ["大學教育", "研究所", "高等教育", "留學"],
+      "relation": "exact"
+    },
+    {
+      "id": "g76",
+      "clc": "G76",
+      "clcName": "特殊教育",
+      "ccl": "529",
+      "cclName": "特殊教育",
+      "keywords": ["特教", "資優教育", "身心障礙教育"],
+      "relation": "exact"
+    },
+    {
+      "id": "g8",
+      "clc": "G8",
+      "clcName": "體育",
+      "ccl": "528.9",
+      "cclName": "體育與運動",
+      "altCcl": ["990"],
+      "keywords": ["體育", "運動", "健身", "重訓", "瑜伽", "馬拉松"],
+      "relation": "exact"
+    },
+    {
+      "id": "g84",
+      "clc": "G84",
+      "clcName": "球類運動",
+      "ccl": "528.95",
+      "cclName": "球類運動",
+      "keywords": ["籃球", "棒球", "足球", "羽球", "網球", "高爾夫"],
+      "relation": "exact"
+    },
+    {
+      "id": "g85",
+      "clc": "G85",
+      "clcName": "武術及民族形式體育",
+      "ccl": "528.97",
+      "cclName": "武術與國術",
+      "keywords": ["武術", "太極拳", "空手道", "柔道", "氣功"],
+      "relation": "exact"
+    },
+    {
+      "id": "g89",
+      "clc": "G89",
+      "clcName": "文體活動、棋牌遊藝",
+      "ccl": "997",
+      "cclName": "博戲與棋類",
+      "altCcl": ["990"],
+      "keywords": ["圍棋", "象棋", "西洋棋", "橋牌", "桌遊", "魔術", "電競"],
+      "relation": "exact"
+    },
+    {
+      "id": "h-main",
+      "clc": "H",
+      "clcName": "語言、文字",
+      "ccl": "800",
+      "cclName": "語言文字學總論",
+      "keywords": ["語言", "文字", "語言學", "外語學習"],
+      "relation": "exact"
+    },
+    {
+      "id": "h0",
+      "clc": "H0",
+      "clcName": "語言學",
+      "ccl": "800",
+      "cclName": "語言學總論",
+      "altCcl": ["801"],
+      "keywords": ["語言學", "語音學", "翻譯學", "語義學"],
+      "relation": "exact"
+    },
+    {
+      "id": "h1",
+      "clc": "H1",
+      "clcName": "漢語",
+      "ccl": "802",
+      "cclName": "中國語言文字",
+      "keywords": ["中文", "漢語", "國語", "華語文", "漢字"],
+      "relation": "exact"
+    },
+    {
+      "id": "h12",
+      "clc": "H12",
+      "clcName": "漢語文字學",
+      "ccl": "802.2",
+      "cclName": "文字學",
+      "keywords": ["文字學", "說文解字", "甲骨文", "字源"],
+      "relation": "exact"
+    },
+    {
+      "id": "h11",
+      "clc": "H11",
+      "clcName": "漢語語音",
+      "ccl": "802.4",
+      "cclName": "聲韻學",
+      "keywords": ["聲韻學", "音韻", "正音", "拼音"],
+      "relation": "exact"
+    },
+    {
+      "id": "h14",
+      "clc": "H14",
+      "clcName": "漢語語法",
+      "ccl": "802.6",
+      "cclName": "文法學",
+      "keywords": ["中文文法", "漢語語法", "修辭"],
+      "relation": "exact"
+    },
+    {
+      "id": "h17",
+      "clc": "H17",
+      "clcName": "漢語方言",
+      "ccl": "802.5",
+      "cclName": "中國方言",
+      "keywords": ["台語", "閩南語", "客語", "粵語", "方言"],
+      "relation": "exact"
+    },
+    {
+      "id": "h31",
+      "clc": "H31",
+      "clcName": "英語",
+      "ccl": "805.1",
+      "cclName": "英語",
+      "keywords": ["英文", "英語", "多益", "TOEIC", "雅思", "托福", "英漢辭典"],
+      "relation": "exact"
+    },
+    {
+      "id": "h32",
+      "clc": "H32",
+      "clcName": "法語",
+      "ccl": "805.2",
+      "cclName": "法語",
+      "keywords": ["法文", "法語"],
+      "relation": "exact"
+    },
+    {
+      "id": "h33",
+      "clc": "H33",
+      "clcName": "德語",
+      "ccl": "805.3",
+      "cclName": "德語",
+      "keywords": ["德文", "德語"],
+      "relation": "exact"
+    },
+    {
+      "id": "h34",
+      "clc": "H34",
+      "clcName": "西班牙語",
+      "ccl": "805.4",
+      "cclName": "西班牙語",
+      "keywords": ["西文", "西班牙語"],
+      "relation": "exact"
+    },
+    {
+      "id": "h35",
+      "clc": "H35",
+      "clcName": "俄語",
+      "ccl": "805.6",
+      "cclName": "俄語",
+      "keywords": ["俄文", "俄語"],
+      "relation": "exact"
+    },
+    {
+      "id": "h36",
+      "clc": "H36",
+      "clcName": "日語",
+      "ccl": "803.1",
+      "cclName": "日語",
+      "keywords": ["日文", "日語", "JLPT", "五十音"],
+      "relation": "exact"
+    },
+    {
+      "id": "h55",
+      "clc": "H55",
+      "clcName": "朝鮮語（韓語）",
+      "ccl": "803.2",
+      "cclName": "韓語",
+      "keywords": ["韓文", "韓語", "朝鮮語", "TOPIK"],
+      "relation": "exact"
+    },
+    {
+      "id": "i-main",
+      "clc": "I",
+      "clcName": "文學",
+      "ccl": "810",
+      "cclName": "文學總論",
+      "altCcl": ["820", "850", "860", "870"],
+      "keywords": ["文學", "小說", "詩詞", "散文"],
+      "relation": "one-to-many",
+      "note": "台灣文學類跨 810–889：810 總論、820–859 中國/華文文學、860 東方文學、870–889 西洋文學。"
+    },
+    {
+      "id": "i0",
+      "clc": "I0",
+      "clcName": "文學理論",
+      "ccl": "812",
+      "cclName": "文學理論與批評",
+      "altCcl": ["810", "811"],
+      "keywords": ["文學理論", "文學批評", "寫作技巧", "比較文學"],
+      "relation": "exact"
+    },
+    {
+      "id": "i1",
+      "clc": "I1",
+      "clcName": "世界文學",
+      "ccl": "813",
+      "cclName": "世界文學總集",
+      "keywords": ["世界文學", "外國名著合集"],
+      "relation": "exact"
+    },
+    {
+      "id": "i2",
+      "clc": "I2",
+      "clcName": "中國文學",
+      "ccl": "820",
+      "cclName": "中國文學總論",
+      "altCcl": ["830", "840", "850"],
+      "keywords": ["中國文學", "華文文學", "台灣文學", "古典文學"],
+      "relation": "exact"
+    },
+    {
+      "id": "i209",
+      "clc": "I209",
+      "clcName": "中國文學史",
+      "ccl": "820.9",
+      "cclName": "中國文學史",
+      "keywords": ["中國文學史", "台灣文學史"],
+      "relation": "exact"
+    },
+    {
+      "id": "i21",
+      "clc": "I21",
+      "clcName": "中國文學作品綜合集",
+      "ccl": "830",
+      "cclName": "總集",
+      "altCcl": ["840"],
+      "keywords": ["全集", "文選", "總集", "別集"],
+      "relation": "one-to-many"
+    },
+    {
+      "id": "i22",
+      "clc": "I22",
+      "clcName": "中國詩歌、韻文",
+      "ccl": "851",
+      "cclName": "詩",
+      "altCcl": ["852", "853"],
+      "keywords": ["唐詩", "宋詞", "元曲", "新詩", "現代詩", "詩集"],
+      "relation": "one-to-many",
+      "note": "台灣進一步細分為 851 詩、852 詞、853 曲。"
+    },
+    {
+      "id": "i23",
+      "clc": "I23",
+      "clcName": "中國戲劇文學",
+      "ccl": "854",
+      "cclName": "戲曲與劇本",
+      "keywords": ["劇本", "戲曲", "雜劇", "話劇劇本"],
+      "relation": "exact"
+    },
+    {
+      "id": "i24",
+      "clc": "I24",
+      "clcName": "中國小說",
+      "ccl": "857",
+      "cclName": "中國小說",
+      "keywords": ["中文小說", "華文小說", "武俠小說", "歷史小說", "科幻小說", "推理小說"],
+      "relation": "exact"
+    },
+    {
+      "id": "i242",
+      "clc": "I242",
+      "clcName": "中國古代小說",
+      "ccl": "857.4",
+      "cclName": "古代與章回小說",
+      "keywords": ["紅樓夢", "西遊記", "三國演義", "水滸傳", "聊齋", "古典小說"],
+      "relation": "exact"
+    },
+    {
+      "id": "i247",
+      "clc": "I247",
+      "clcName": "中國當代小說",
+      "ccl": "857.7",
+      "cclName": "現代長篇小說",
+      "altCcl": ["857.6", "857.9"],
+      "keywords": ["現代小說", "當代小說", "長篇小說", "網路小說", "輕小說"],
+      "relation": "exact",
+      "note": "台灣常依篇幅分入 857.6（短篇）或 857.7（長篇），武俠/偵探等類型小說亦常見於 857.7–857.9。"
+    },
+    {
+      "id": "i26",
+      "clc": "I26",
+      "clcName": "中國散文",
+      "ccl": "855",
+      "cclName": "散文與小品",
+      "keywords": ["散文", "隨筆", "雜文", "小品文"],
+      "relation": "exact"
+    },
+    {
+      "id": "i28",
+      "clc": "I28",
+      "clcName": "中國兒童文學",
+      "ccl": "859",
+      "cclName": "兒童文學",
+      "keywords": ["童書", "繪本", "童話", "兒童文學", "橋梁書"],
+      "relation": "exact"
+    },
+    {
+      "id": "i313",
+      "clc": "I313",
+      "clcName": "日本文學",
+      "ccl": "861",
+      "cclName": "日本文學",
+      "keywords": ["日本小說", "日本文學", "輕小說", "推理小說", "東野圭吾", "村上春樹"],
+      "relation": "exact"
+    },
+    {
+      "id": "i312",
+      "clc": "I312",
+      "clcName": "韓國文學",
+      "ccl": "862",
+      "cclName": "韓國文學",
+      "keywords": ["韓國文學", "韓國小說"],
+      "relation": "exact"
+    },
+    {
+      "id": "i5",
+      "clc": "I5",
+      "clcName": "歐洲文學",
+      "ccl": "870",
+      "cclName": "西洋文學總論",
+      "keywords": ["歐洲文學", "西洋文學", "翻譯小說"],
+      "relation": "exact"
+    },
+    {
+      "id": "i512",
+      "clc": "I512",
+      "clcName": "俄羅斯、蘇聯文學",
+      "ccl": "880",
+      "cclName": "俄國文學",
+      "keywords": ["俄國文學", "托爾斯泰", "杜斯妥也夫斯基"],
+      "relation": "exact"
+    },
+    {
+      "id": "i516",
+      "clc": "I516",
+      "clcName": "德國文學",
+      "ccl": "875",
+      "cclName": "德國文學",
+      "keywords": ["德國文學", "歌德", "卡夫卡", "赫曼赫塞"],
+      "relation": "exact"
+    },
+    {
+      "id": "i561",
+      "clc": "I561",
+      "clcName": "英國文學",
+      "ccl": "873",
+      "cclName": "英國文學",
+      "keywords": ["英國文學", "英國小說", "莎士比亞", "哈利波特", "阿嘉莎"],
+      "relation": "exact"
+    },
+    {
+      "id": "i565",
+      "clc": "I565",
+      "clcName": "法國文學",
+      "ccl": "876",
+      "cclName": "法國文學",
+      "keywords": ["法國文學", "法國小說", "雨果", "小王子"],
+      "relation": "exact"
+    },
+    {
+      "id": "i712",
+      "clc": "I712",
+      "clcName": "美國文學",
+      "ccl": "874",
+      "cclName": "美國文學",
+      "keywords": ["美國文學", "美國小說", "科幻小說", "暢銷翻譯小說"],
+      "relation": "exact"
+    },
+    {
+      "id": "j-main",
+      "clc": "J",
+      "clcName": "藝術",
+      "ccl": "900",
+      "cclName": "藝術總論",
+      "keywords": ["藝術", "美術", "美學設計"],
+      "relation": "exact"
+    },
+    {
+      "id": "j1",
+      "clc": "J1",
+      "clcName": "世界各國藝術概況與藝術史",
+      "ccl": "909",
+      "cclName": "藝術史",
+      "keywords": ["藝術史", "美術史", "博物館"],
+      "relation": "exact"
+    },
+    {
+      "id": "j2",
+      "clc": "J2",
+      "clcName": "繪畫",
+      "ccl": "940",
+      "cclName": "書畫總論",
+      "altCcl": ["945", "947"],
+      "keywords": ["繪畫", "插畫", "畫冊", "美術技法"],
+      "relation": "exact"
+    },
+    {
+      "id": "j212",
+      "clc": "J212",
+      "clcName": "中國畫技法",
+      "ccl": "944",
+      "cclName": "國畫技法",
+      "altCcl": ["945"],
+      "keywords": ["水墨畫", "國畫", "工筆畫", "山水畫"],
+      "relation": "exact"
+    },
+    {
+      "id": "j214",
+      "clc": "J214",
+      "clcName": "素描、速寫",
+      "ccl": "947.1",
+      "cclName": "素描與速寫",
+      "keywords": ["素描", "速寫", "色鉛筆", "手繪"],
+      "relation": "exact"
+    },
+    {
+      "id": "j218.2",
+      "clc": "J218.2",
+      "clcName": "漫畫",
+      "ccl": "947.41",
+      "cclName": "漫畫",
+      "altClc": ["J228.2", "J238.2"],
+      "keywords": ["漫畫", "圖文書", "電繪", "動漫插畫"],
+      "relation": "exact"
+    },
+    {
+      "id": "j23",
+      "clc": "J23",
+      "clcName": "各國繪畫（西洋繪畫）",
+      "ccl": "947",
+      "cclName": "西洋繪畫",
+      "altClc": ["J213"],
+      "keywords": ["油畫", "水彩", "壓克力", "西洋繪畫", "印象派"],
+      "relation": "exact"
+    },
+    {
+      "id": "j29",
+      "clc": "J29",
+      "clcName": "書法、篆刻",
+      "ccl": "942",
+      "cclName": "書法",
+      "altCcl": ["931"],
+      "keywords": ["書法", "毛筆字", "硬筆字", "字帖", "篆刻", "印章"],
+      "relation": "one-to-many",
+      "note": "台灣書法歸 942，篆刻印譜歸 931。"
+    },
+    {
+      "id": "j3",
+      "clc": "J3",
+      "clcName": "雕塑",
+      "ccl": "930",
+      "cclName": "雕塑",
+      "keywords": ["雕塑", "雕刻", "陶藝", "模型"],
+      "relation": "exact"
+    },
+    {
+      "id": "j4",
+      "clc": "J4",
+      "clcName": "攝影藝術",
+      "ccl": "950",
+      "cclName": "攝影",
+      "keywords": ["攝影", "相機", "構圖", "人像攝影", "影像後製"],
+      "relation": "exact"
+    },
+    {
+      "id": "j5",
+      "clc": "J5",
+      "clcName": "工藝美術、藝術設計",
+      "ccl": "960",
+      "cclName": "應用美術與設計",
+      "keywords": ["設計", "平面設計", "色彩學", "手工藝", "工藝"],
+      "relation": "exact"
+    },
+    {
+      "id": "j52",
+      "clc": "J52",
+      "clcName": "藝術設計、平面設計",
+      "ccl": "964",
+      "cclName": "商業與平面設計",
+      "keywords": ["平面設計", "排版", "字體設計", "視覺設計", "UI設計", "包裝設計"],
+      "relation": "exact"
+    },
+    {
+      "id": "j525",
+      "clc": "J525",
+      "clcName": "室內設計",
+      "ccl": "967",
+      "cclName": "室內設計與裝潢",
+      "altClc": ["TU238"],
+      "keywords": ["室內設計", "裝潢", "空間設計", "居家佈置"],
+      "relation": "exact"
+    },
+    {
+      "id": "j6",
+      "clc": "J6",
+      "clcName": "音樂",
+      "ccl": "910",
+      "cclName": "音樂總論",
+      "keywords": ["音樂", "樂理", "古典音樂", "流行音樂", "樂譜"],
+      "relation": "exact"
+    },
+    {
+      "id": "j61",
+      "clc": "J61",
+      "clcName": "音樂理論與技法",
+      "ccl": "911",
+      "cclName": "音樂理論",
+      "keywords": ["樂理", "作曲", "和聲", "編曲"],
+      "relation": "exact"
+    },
+    {
+      "id": "j62",
+      "clc": "J62",
+      "clcName": "器樂",
+      "ccl": "916",
+      "cclName": "西洋樂器",
+      "altCcl": ["915"],
+      "keywords": ["鋼琴", "吉他", "小提琴", "樂器演奏", "國樂"],
+      "relation": "one-to-many",
+      "note": "台灣國樂器歸 915，西洋樂器歸 916。"
+    },
+    {
+      "id": "j7",
+      "clc": "J7",
+      "clcName": "舞蹈",
+      "ccl": "976",
+      "cclName": "舞蹈",
+      "keywords": ["舞蹈", "芭蕾", "街舞", "現代舞"],
+      "relation": "exact"
+    },
+    {
+      "id": "j8",
+      "clc": "J8",
+      "clcName": "戲劇藝術",
+      "ccl": "982",
+      "cclName": "戲劇",
+      "keywords": ["劇場", "舞台劇", "京劇", "歌仔戲", "表演藝術"],
+      "relation": "exact"
+    },
+    {
+      "id": "j9",
+      "clc": "J9",
+      "clcName": "電影、電視藝術",
+      "ccl": "987",
+      "cclName": "電影",
+      "keywords": ["電影", "導演", "編劇", "動畫電影", "影評", "拍片"],
+      "relation": "exact"
+    },
+    {
+      "id": "k-main",
+      "clc": "K",
+      "clcName": "歷史、地理",
+      "ccl": "600",
+      "cclName": "中國史地",
+      "altCcl": ["700"],
+      "keywords": ["歷史", "地理", "史地", "傳記", "旅遊"],
+      "relation": "one-to-many",
+      "note": "中圖法將所有歷史與地理集中於 K 大類；台灣分為 600（中國史地）與 700（世界史地、含台灣史地 733 與傳記 780）。"
+    },
+    {
+      "id": "k0",
+      "clc": "K0",
+      "clcName": "史學理論",
+      "ccl": "601",
+      "cclName": "史學方法與理論",
+      "keywords": ["史學方法", "歷史哲學", "口述歷史"],
+      "relation": "exact"
+    },
+    {
+      "id": "k1",
+      "clc": "K1",
+      "clcName": "世界史",
+      "ccl": "711",
+      "cclName": "世界通史",
+      "altCcl": ["710"],
+      "keywords": ["世界史", "人類史", "二戰", "世界文明史"],
+      "relation": "exact"
+    },
+    {
+      "id": "k2",
+      "clc": "K2",
+      "clcName": "中國史",
+      "ccl": "610",
+      "cclName": "中國通史",
+      "altCcl": ["620"],
+      "keywords": ["中國史", "中國歷史", "二十四史", "史記", "資治通鑑"],
+      "relation": "exact"
+    },
+    {
+      "id": "k22",
+      "clc": "K22",
+      "clcName": "先秦史",
+      "ccl": "621",
+      "cclName": "上古史（先秦）",
+      "keywords": ["夏商周", "春秋戰國", "先秦史"],
+      "relation": "exact"
+    },
+    {
+      "id": "k23",
+      "clc": "K23",
+      "clcName": "秦漢史",
+      "ccl": "622",
+      "cclName": "秦漢史",
+      "keywords": ["秦漢", "秦始皇", "漢朝", "三國"],
+      "relation": "exact"
+    },
+    {
+      "id": "k235",
+      "clc": "K235",
+      "clcName": "魏晉南北朝史",
+      "ccl": "623",
+      "cclName": "魏晉南北朝史",
+      "keywords": ["魏晉", "三國", "南北朝"],
+      "relation": "exact"
+    },
+    {
+      "id": "k24",
+      "clc": "K24",
+      "clcName": "隋唐五代史",
+      "ccl": "624",
+      "cclName": "隋唐五代史",
+      "keywords": ["唐朝", "隋唐", "五代十國"],
+      "relation": "exact"
+    },
+    {
+      "id": "k244",
+      "clc": "K244",
+      "clcName": "宋遼金元史",
+      "ccl": "625",
+      "cclName": "宋遼金元史",
+      "keywords": ["宋朝", "元朝", "宋遼金元"],
+      "relation": "exact"
+    },
+    {
+      "id": "k248",
+      "clc": "K248",
+      "clcName": "明史",
+      "ccl": "626",
+      "cclName": "明史",
+      "keywords": ["明朝", "明史"],
+      "relation": "exact"
+    },
+    {
+      "id": "k249",
+      "clc": "K249",
+      "clcName": "清史",
+      "ccl": "627",
+      "cclName": "清史",
+      "keywords": ["清朝", "清史", "晚清"],
+      "relation": "exact"
+    },
+    {
+      "id": "k25",
+      "clc": "K25",
+      "clcName": "中國近代史",
+      "ccl": "628",
+      "cclName": "民國史與現代史",
+      "altClc": ["K26"],
+      "keywords": ["民國史", "近代史", "現代史", "抗戰"],
+      "relation": "exact"
+    },
+    {
+      "id": "k295.8",
+      "clc": "K295.8",
+      "clcName": "台灣地方史志",
+      "ccl": "733",
+      "cclName": "台灣史地",
+      "altClc": ["K925.8"],
+      "keywords": ["台灣史", "台灣歷史", "台灣地理", "台灣文化", "台灣旅遊"],
+      "relation": "related",
+      "note": "台灣中文圖書分類法 2007 年版將台灣史地獨立詳編於 733（早期版本亦常見 673.2）；中圖法歸於中國地方史 K295.8 或地理 K925.8。"
+    },
+    {
+      "id": "k29",
+      "clc": "K29",
+      "clcName": "中國地方史志",
+      "ccl": "670",
+      "cclName": "中國方志",
+      "keywords": ["方志", "地方史", "省志", "縣志"],
+      "relation": "exact"
+    },
+    {
+      "id": "k3",
+      "clc": "K3",
+      "clcName": "亞洲史",
+      "ccl": "730",
+      "cclName": "亞洲史地",
+      "keywords": ["亞洲史", "東南亞史", "中東史"],
+      "relation": "exact"
+    },
+    {
+      "id": "k313",
+      "clc": "K313",
+      "clcName": "日本史",
+      "ccl": "731",
+      "cclName": "日本史地",
+      "keywords": ["日本史", "日本戰國", "日本旅遊", "幕末"],
+      "relation": "exact"
+    },
+    {
+      "id": "k5",
+      "clc": "K5",
+      "clcName": "歐洲史",
+      "ccl": "740",
+      "cclName": "歐洲史地",
+      "keywords": ["歐洲史", "羅馬帝國", "文藝復興", "英國史", "法國史", "歐洲旅遊"],
+      "relation": "exact"
+    },
+    {
+      "id": "k712",
+      "clc": "K712",
+      "clcName": "美國史",
+      "ccl": "752",
+      "cclName": "美國史地",
+      "altClc": ["K7"],
+      "keywords": ["美國史", "美洲史", "美國旅遊"],
+      "relation": "exact"
+    },
+    {
+      "id": "k81",
+      "clc": "K81",
+      "clcName": "傳記",
+      "ccl": "780",
+      "cclName": "傳記總論",
+      "altCcl": ["782", "781"],
+      "keywords": ["傳記", "人物傳記", "自傳", "回憶錄", "名人傳"],
+      "relation": "exact",
+      "note": "台灣 780 為傳記總論，781 世界傳記，782 中國/華人傳記，783–787 各國傳記。"
+    },
+    {
+      "id": "k82",
+      "clc": "K82",
+      "clcName": "中國人物傳記",
+      "ccl": "782",
+      "cclName": "中國傳記",
+      "keywords": ["華人傳記", "中國名人", "回憶錄"],
+      "relation": "exact"
+    },
+    {
+      "id": "k85",
+      "clc": "K85",
+      "clcName": "文物考古",
+      "ccl": "790",
+      "cclName": "考古學",
+      "keywords": ["考古", "古物", "古蹟", "青銅器", "敦煌"],
+      "relation": "exact"
+    },
+    {
+      "id": "k89",
+      "clc": "K89",
+      "clcName": "風俗習慣",
+      "ccl": "538",
+      "cclName": "風俗與民俗",
+      "keywords": ["民俗", "節慶", "風俗", "禮俗"],
+      "relation": "exact"
+    },
+    {
+      "id": "k9",
+      "clc": "K9",
+      "clcName": "地理",
+      "ccl": "716",
+      "cclName": "世界地理",
+      "altCcl": ["660", "719"],
+      "keywords": ["地理", "人文地理", "世界地理", "旅遊指南", "遊記"],
+      "relation": "one-to-many",
+      "note": "中國地理歸台灣 660、遊記 690；世界地理歸 716、世界旅遊遊記 719。"
+    },
+    {
+      "id": "k92",
+      "clc": "K92",
+      "clcName": "中國地理",
+      "ccl": "660",
+      "cclName": "中國地理",
+      "altCcl": ["690"],
+      "keywords": ["中國地理", "中國旅遊", "遊記"],
+      "relation": "exact"
+    },
+    {
+      "id": "n-main",
+      "clc": "N",
+      "clcName": "自然科學總論",
+      "ccl": "300",
+      "cclName": "科學總論",
+      "keywords": ["自然科學", "科學總論", "科學史", "科普"],
+      "relation": "exact"
+    },
+    {
+      "id": "n49",
+      "clc": "N49",
+      "clcName": "自然科學普及讀物",
+      "ccl": "307",
+      "cclName": "科普與科學雜著",
+      "keywords": ["科普", "科學普及", "十萬個為什麼"],
+      "relation": "exact"
+    },
+    {
+      "id": "o-main",
+      "clc": "O",
+      "clcName": "數理科學和化學",
+      "ccl": "310",
+      "cclName": "數學總論",
+      "altCcl": ["330", "340"],
+      "keywords": ["數理化", "數學", "物理", "化學"],
+      "relation": "one-to-many",
+      "note": "中圖法 O 大類包含數學（O1/O2）、力學物理（O3/O4）與化學（O6）；台灣分屬 310、330、340。"
+    },
+    {
+      "id": "o1",
+      "clc": "O1",
+      "clcName": "數學",
+      "ccl": "310",
+      "cclName": "數學總論",
+      "keywords": ["數學", "高等數學", "離散數學", "數學史"],
+      "relation": "exact"
+    },
+    {
+      "id": "o15",
+      "clc": "O15",
+      "clcName": "代數、數論、組合論",
+      "ccl": "313",
+      "cclName": "代數學",
+      "keywords": ["線性代數", "抽象代數", "數論", "組合數學"],
+      "relation": "exact"
+    },
+    {
+      "id": "o17",
+      "clc": "O17",
+      "clcName": "數學分析（微積分）",
+      "ccl": "314",
+      "cclName": "分析（微積分）",
+      "keywords": ["微積分", "微分方程", "複變函數", "數學分析"],
+      "relation": "exact"
+    },
+    {
+      "id": "o18",
+      "clc": "O18",
+      "clcName": "幾何、拓撲",
+      "ccl": "316",
+      "cclName": "幾何學",
+      "keywords": ["幾何", "解析幾何", "拓撲學", "三角學"],
+      "relation": "exact"
+    },
+    {
+      "id": "o21",
+      "clc": "O21",
+      "clcName": "機率論與數理統計",
+      "ccl": "313.5",
+      "cclName": "機率論",
+      "altCcl": ["510"],
+      "keywords": ["機率", "數理統計", "隨機過程", "貝氏統計"],
+      "relation": "exact"
+    },
+    {
+      "id": "o3",
+      "clc": "O3",
+      "clcName": "力學",
+      "ccl": "332",
+      "cclName": "力學",
+      "keywords": ["力學", "流體力學", "材料力學", "古典力學"],
+      "relation": "exact"
+    },
+    {
+      "id": "o4",
+      "clc": "O4",
+      "clcName": "物理學",
+      "ccl": "330",
+      "cclName": "物理學總論",
+      "keywords": ["物理", "物理學", "普通物理"],
+      "relation": "exact"
+    },
+    {
+      "id": "o41",
+      "clc": "O41",
+      "clcName": "理論物理學（量子力學、相對論）",
+      "ccl": "331",
+      "cclName": "理論物理與量子力學",
+      "keywords": ["量子力學", "相對論", "理論物理", "愛因斯坦"],
+      "relation": "exact"
+    },
+    {
+      "id": "o43",
+      "clc": "O43",
+      "clcName": "光學",
+      "ccl": "336",
+      "cclName": "光學",
+      "keywords": ["光學", "雷射", "光電物理"],
+      "relation": "exact"
+    },
+    {
+      "id": "o44",
+      "clc": "O44",
+      "clcName": "電磁學、電動力學",
+      "ccl": "337",
+      "cclName": "電學與磁學",
+      "keywords": ["電磁學", "電學", "磁學"],
+      "relation": "exact"
+    },
+    {
+      "id": "o6",
+      "clc": "O6",
+      "clcName": "化學",
+      "ccl": "340",
+      "cclName": "化學總論",
+      "keywords": ["化學", "普通化學", "元素週期表"],
+      "relation": "exact"
+    },
+    {
+      "id": "o61",
+      "clc": "O61",
+      "clcName": "無機化學",
+      "ccl": "345",
+      "cclName": "無機化學",
+      "keywords": ["無機化學"],
+      "relation": "exact"
+    },
+    {
+      "id": "o62",
+      "clc": "O62",
+      "clcName": "有機化學",
+      "ccl": "346",
+      "cclName": "有機化學",
+      "keywords": ["有機化學", "高分子化學"],
+      "relation": "exact"
+    },
+    {
+      "id": "o64",
+      "clc": "O64",
+      "clcName": "物理化學",
+      "ccl": "348",
+      "cclName": "物理化學",
+      "keywords": ["物理化學", "電化學", "化學熱力學"],
+      "relation": "exact"
+    },
+    {
+      "id": "o65",
+      "clc": "O65",
+      "clcName": "分析化學",
+      "ccl": "341",
+      "cclName": "分析化學",
+      "keywords": ["分析化學", "光譜分析"],
+      "relation": "exact"
+    },
+    {
+      "id": "p-main",
+      "clc": "P",
+      "clcName": "天文學、地球科學",
+      "ccl": "320",
+      "cclName": "天文學",
+      "altCcl": ["350"],
+      "keywords": ["天文", "地球科學", "地質", "氣象"],
+      "relation": "one-to-many",
+      "note": "台灣天文與氣象歸 320，地質與地球科學歸 350。"
+    },
+    {
+      "id": "p1",
+      "clc": "P1",
+      "clcName": "天文學",
+      "ccl": "320",
+      "cclName": "天文學",
+      "keywords": ["天文", "宇宙", "黑洞", "太陽系", "星座觀測"],
+      "relation": "exact"
+    },
+    {
+      "id": "p3",
+      "clc": "P3",
+      "clcName": "地球物理學",
+      "ccl": "354",
+      "cclName": "地震與地球物理",
+      "keywords": ["地震", "板塊", "地球物理"],
+      "relation": "exact"
+    },
+    {
+      "id": "p4",
+      "clc": "P4",
+      "clcName": "大氣科學（氣象學）",
+      "ccl": "328",
+      "cclName": "氣象學",
+      "keywords": ["氣象", "氣候變遷", "颱風", "天氣預報"],
+      "relation": "exact"
+    },
+    {
+      "id": "p5",
+      "clc": "P5",
+      "clcName": "地質學",
+      "ccl": "350",
+      "cclName": "地質學",
+      "keywords": ["地質", "礦物", "岩石", "化石", "古生物", "恐龍"],
+      "relation": "exact"
+    },
+    {
+      "id": "p7",
+      "clc": "P7",
+      "clcName": "海洋學",
+      "ccl": "351.9",
+      "cclName": "海洋學",
+      "keywords": ["海洋", "海洋學"],
+      "relation": "exact"
+    },
+    {
+      "id": "q-main",
+      "clc": "Q",
+      "clcName": "生物科學",
+      "ccl": "360",
+      "cclName": "生物學總論",
+      "altCcl": ["370", "380", "390"],
+      "keywords": ["生物", "生命科學", "演化"],
+      "relation": "exact"
+    },
+    {
+      "id": "q14",
+      "clc": "Q14",
+      "clcName": "生態學",
+      "ccl": "367",
+      "cclName": "生態學",
+      "keywords": ["生態學", "自然生態", "保育", "生物多樣性"],
+      "relation": "exact"
+    },
+    {
+      "id": "q3",
+      "clc": "Q3",
+      "clcName": "遺傳學",
+      "ccl": "363.2",
+      "cclName": "遺傳學",
+      "keywords": ["遺傳", "基因", "DNA", "基因編輯"],
+      "relation": "exact"
+    },
+    {
+      "id": "q5",
+      "clc": "Q5",
+      "clcName": "生物化學",
+      "ccl": "361.4",
+      "cclName": "生物化學",
+      "keywords": ["生化", "生物化學", "蛋白質"],
+      "relation": "exact"
+    },
+    {
+      "id": "q7",
+      "clc": "Q7",
+      "clcName": "分子生物學",
+      "ccl": "361.5",
+      "cclName": "分子生物學",
+      "keywords": ["分子生物學", "生物技術", "生技"],
+      "relation": "exact"
+    },
+    {
+      "id": "q93",
+      "clc": "Q93",
+      "clcName": "微生物學",
+      "ccl": "369",
+      "cclName": "微生物學",
+      "keywords": ["微生物", "細菌", "病毒", "真菌"],
+      "relation": "exact"
+    },
+    {
+      "id": "q94",
+      "clc": "Q94",
+      "clcName": "植物學",
+      "ccl": "370",
+      "cclName": "植物學",
+      "keywords": ["植物", "植物圖鑑", "花卉", "樹木"],
+      "relation": "exact"
+    },
+    {
+      "id": "q95",
+      "clc": "Q95",
+      "clcName": "動物學",
+      "ccl": "380",
+      "cclName": "動物學",
+      "keywords": ["動物", "昆蟲", "鳥類", "魚類", "哺乳動物", "動物圖鑑"],
+      "relation": "exact"
+    },
+    {
+      "id": "q98",
+      "clc": "Q98",
+      "clcName": "人類學",
+      "ccl": "390",
+      "cclName": "人類學",
+      "keywords": ["體質人類學", "人類演化"],
+      "relation": "exact"
+    },
+    {
+      "id": "r-main",
+      "clc": "R",
+      "clcName": "醫藥、衛生",
+      "ccl": "410",
+      "cclName": "醫藥總論",
+      "keywords": ["醫學", "醫療", "健康", "養生"],
+      "relation": "exact"
+    },
+    {
+      "id": "r1",
+      "clc": "R1",
+      "clcName": "預防醫學、衛生學",
+      "ccl": "411",
+      "cclName": "衛生學與養生保健",
+      "altCcl": ["412"],
+      "keywords": ["保健", "養生", "營養學", "減肥", "公共衛生", "流行病學"],
+      "relation": "exact"
+    },
+    {
+      "id": "r2",
+      "clc": "R2",
+      "clcName": "中國醫學",
+      "ccl": "413",
+      "cclName": "中醫",
+      "keywords": ["中醫", "針灸", "穴道", "中藥", "黃帝內經", "推拿"],
+      "relation": "exact"
+    },
+    {
+      "id": "r3",
+      "clc": "R3",
+      "clcName": "基礎醫學",
+      "ccl": "397",
+      "cclName": "人體解剖學與生理學",
+      "altCcl": ["415.1"],
+      "keywords": ["解剖學", "生理學", "病理學", "免疫學"],
+      "relation": "exact"
+    },
+    {
+      "id": "r47",
+      "clc": "R47",
+      "clcName": "護理學",
+      "ccl": "419.6",
+      "cclName": "護理學",
+      "keywords": ["護理", "長照", "照護"],
+      "relation": "exact"
+    },
+    {
+      "id": "r5",
+      "clc": "R5",
+      "clcName": "內科學",
+      "ccl": "415",
+      "cclName": "內科與臨床醫學",
+      "altClc": ["R4"],
+      "keywords": ["內科", "心血管", "糖尿病", "腸胃", "臨床醫學"],
+      "relation": "exact"
+    },
+    {
+      "id": "r6",
+      "clc": "R6",
+      "clcName": "外科學",
+      "ccl": "416",
+      "cclName": "外科學",
+      "keywords": ["外科", "骨科", "手術", "眼科", "牙科"],
+      "relation": "exact"
+    },
+    {
+      "id": "r71",
+      "clc": "R71",
+      "clcName": "婦產科學",
+      "ccl": "417.1",
+      "cclName": "婦產科",
+      "keywords": ["婦產科", "懷孕", "育兒醫學"],
+      "relation": "exact"
+    },
+    {
+      "id": "r72",
+      "clc": "R72",
+      "clcName": "兒科學",
+      "ccl": "417.5",
+      "cclName": "小兒科",
+      "keywords": ["小兒科", "兒童醫學"],
+      "relation": "exact"
+    },
+    {
+      "id": "r73",
+      "clc": "R73",
+      "clcName": "腫瘤學",
+      "ccl": "415.29",
+      "cclName": "腫瘤與癌症",
+      "keywords": ["癌症", "腫瘤", "抗癌"],
+      "relation": "exact"
+    },
+    {
+      "id": "r74",
+      "clc": "R74",
+      "clcName": "神經病學與精神病學",
+      "ccl": "415.9",
+      "cclName": "神經與精神醫學",
+      "keywords": ["精神科", "憂鬱症", "失智症", "神經醫學", "失眠"],
+      "relation": "exact"
+    },
+    {
+      "id": "r9",
+      "clc": "R9",
+      "clcName": "藥學",
+      "ccl": "418",
+      "cclName": "藥物學與治療",
+      "keywords": ["藥學", "藥理學", "用藥指南", "復健"],
+      "relation": "exact"
+    },
+    {
+      "id": "s-main",
+      "clc": "S",
+      "clcName": "農業科學",
+      "ccl": "430",
+      "cclName": "農業總論",
+      "keywords": ["農業", "農學", "農作物"],
+      "relation": "exact"
+    },
+    {
+      "id": "s6",
+      "clc": "S6",
+      "clcName": "園藝",
+      "ccl": "435",
+      "cclName": "園藝",
+      "keywords": ["園藝", "多肉植物", "盆栽", "種菜", "景觀園藝"],
+      "relation": "exact"
+    },
+    {
+      "id": "s7",
+      "clc": "S7",
+      "clcName": "林業",
+      "ccl": "436",
+      "cclName": "森林學",
+      "keywords": ["林業", "森林", "造林"],
+      "relation": "exact"
+    },
+    {
+      "id": "s8",
+      "clc": "S8",
+      "clcName": "畜牧、動物醫學（獸醫）",
+      "ccl": "437",
+      "cclName": "畜牧、獸醫與寵物飼養",
+      "keywords": ["寵物", "貓", "狗", "獸醫", "畜牧"],
+      "relation": "exact"
+    },
+    {
+      "id": "s9",
+      "clc": "S9",
+      "clcName": "水產、漁業",
+      "ccl": "437.8",
+      "cclName": "水產與漁業",
+      "keywords": ["水產", "養殖", "漁業", "觀賞魚"],
+      "relation": "exact"
+    },
+    {
+      "id": "t-main",
+      "clc": "T",
+      "clcName": "工業技術",
+      "ccl": "440",
+      "cclName": "工程總論",
+      "altCcl": ["460", "470", "312.9"],
+      "keywords": ["工程", "工業技術", "科技"],
+      "relation": "one-to-many",
+      "note": "中圖法 T 大類使用雙字母二級類目（TB–TV），其中 TP（電腦資訊）在台灣主要對應 312.9，其餘工程對應 440–470。"
+    },
+    {
+      "id": "tb",
+      "clc": "TB",
+      "clcName": "一般工業技術",
+      "ccl": "440",
+      "cclName": "工程總論",
+      "keywords": ["材料科學", "工業設計", "工程圖學", "奈米科技"],
+      "relation": "exact"
+    },
+    {
+      "id": "td",
+      "clc": "TD",
+      "clcName": "礦業工程",
+      "ccl": "450",
+      "cclName": "礦冶總論",
+      "altClc": ["TF"],
+      "keywords": ["採礦", "礦業", "冶金"],
+      "relation": "exact"
+    },
+    {
+      "id": "th",
+      "clc": "TH",
+      "clcName": "機械、儀表工業",
+      "ccl": "446",
+      "cclName": "機械工程",
+      "keywords": ["機械工程", "齒輪", "CAD", "3D列印", "機電"],
+      "relation": "exact"
+    },
+    {
+      "id": "tk",
+      "clc": "TK",
+      "clcName": "能源與動力工程",
+      "ccl": "449",
+      "cclName": "新能源與核能工程",
+      "altClc": ["TL"],
+      "altCcl": ["446.5"],
+      "keywords": ["能源", "再生能源", "太陽能", "風力發電", "核能", "電池"],
+      "relation": "exact"
+    },
+    {
+      "id": "tm",
+      "clc": "TM",
+      "clcName": "電工技術",
+      "ccl": "448",
+      "cclName": "電機工程",
+      "keywords": ["電機工程", "電路學", "電力系統", "電工"],
+      "relation": "exact"
+    },
+    {
+      "id": "tn",
+      "clc": "TN",
+      "clcName": "無線電電子學、電信技術",
+      "ccl": "448.8",
+      "cclName": "電子工程與電信",
+      "altCcl": ["448.7"],
+      "keywords": ["電子學", "半導體", "積體電路", "IC設計", "晶片", "5G", "通訊工程", "無線電"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp",
+      "clc": "TP",
+      "clcName": "自動化技術、計算機技術",
+      "ccl": "312.9",
+      "cclName": "計算機科學（電腦科學）",
+      "altCcl": ["471.5", "446.8"],
+      "keywords": ["電腦", "資訊工程", "資工", "自動化"],
+      "relation": "exact",
+      "note": "重要差異：台灣將電腦科學列在自然科學 312.9（數學類下之計算機），中圖法列在工業技術 TP。"
+    },
+    {
+      "id": "tp18",
+      "clc": "TP18",
+      "clcName": "人工智慧理論",
+      "ccl": "312.83",
+      "cclName": "人工智慧",
+      "altCcl": ["312.9", "312.98"],
+      "keywords": ["AI", "人工智慧", "機器學習", "深度學習", "大語言模型", "LLM", "ChatGPT", "神經網路"],
+      "relation": "exact",
+      "note": "台灣圖書館多歸 312.83（人工智慧）或 312.9 / 312.98（電腦應用）。"
+    },
+    {
+      "id": "tp2",
+      "clc": "TP2",
+      "clcName": "自動化技術及設備（含機器人）",
+      "ccl": "446.8",
+      "cclName": "自動控制與機器人",
+      "altCcl": ["471.5"],
+      "keywords": ["機器人", "自動控制", "PLC", "感測器", "物聯網"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp3",
+      "clc": "TP3",
+      "clcName": "計算機技術（電腦總論）",
+      "ccl": "312.9",
+      "cclName": "計算機科學總論",
+      "altCcl": ["471.5"],
+      "keywords": ["電腦概論", "計算機概論", "資訊科學", "資工"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp309",
+      "clc": "TP309",
+      "clcName": "計算機安全（資訊安全）",
+      "ccl": "312.97",
+      "cclName": "資訊安全與密碼學",
+      "altCcl": ["312.91"],
+      "keywords": ["資安", "資訊安全", "駭客", "密碼學", "網路安全", "滲透測試"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp31",
+      "clc": "TP31",
+      "clcName": "計算機軟體",
+      "ccl": "312.92",
+      "cclName": "電腦軟體與作業系統",
+      "altCcl": ["312.93"],
+      "keywords": ["軟體", "系統軟體", "應用軟體"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp311",
+      "clc": "TP311",
+      "clcName": "程序設計、軟件工程",
+      "ccl": "312.93",
+      "cclName": "程式設計與軟體工程",
+      "keywords": ["程式設計", "軟體工程", "資料結構", "演算法", "系統分析", "軟體測試", "架構設計"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp311.13",
+      "clc": "TP311.13",
+      "clcName": "資料庫理論與系統",
+      "ccl": "312.94",
+      "cclName": "資料庫系統",
+      "keywords": ["資料庫", "SQL", "MySQL", "PostgreSQL", "NoSQL", "大數據"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp312",
+      "clc": "TP312",
+      "clcName": "程式語言、演算法語言",
+      "ccl": "312.932",
+      "cclName": "程式語言",
+      "keywords": ["Python", "JavaScript", "Java", "C++", "Rust", "Go", "TypeScript", "寫程式", "程式語言"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp316",
+      "clc": "TP316",
+      "clcName": "作業系統",
+      "ccl": "312.92",
+      "cclName": "作業系統",
+      "keywords": ["Linux", "Windows", "macOS", "作業系統", "Docker", "Kubernetes"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp39",
+      "clc": "TP39",
+      "clcName": "計算機的應用",
+      "ccl": "312.98",
+      "cclName": "電腦應用",
+      "keywords": ["Excel", "Office", "電腦繪圖", "Photoshop", "多媒體", "遊戲開發"],
+      "relation": "exact"
+    },
+    {
+      "id": "tp393",
+      "clc": "TP393",
+      "clcName": "計算機網路、網際網路",
+      "ccl": "312.91",
+      "cclName": "電腦網路與網際網路",
+      "keywords": ["網路", "網際網路", "網頁設計", "HTML", "TCP/IP", "雲端運算", "AWS", "前端", "後端"],
+      "relation": "exact"
+    },
+    {
+      "id": "tq",
+      "clc": "TQ",
+      "clcName": "化學工業",
+      "ccl": "460",
+      "cclName": "化學工業",
+      "keywords": ["化工", "化學工程", "塑膠", "化妝品製造", "製藥工業"],
+      "relation": "exact"
+    },
+    {
+      "id": "ts",
+      "clc": "TS",
+      "clcName": "輕工業、手工業",
+      "ccl": "470",
+      "cclName": "製造業",
+      "altCcl": ["420"],
+      "keywords": ["輕工業", "紡織", "印刷", "木工", "手作"],
+      "relation": "one-to-many"
+    },
+    {
+      "id": "ts2",
+      "clc": "TS2",
+      "clcName": "食品工業",
+      "ccl": "463",
+      "cclName": "食品化學工業",
+      "altCcl": ["427"],
+      "keywords": ["食品加工", "食品科學", "烘焙", "釀酒", "咖啡"],
+      "relation": "exact"
+    },
+    {
+      "id": "ts94",
+      "clc": "TS94",
+      "clcName": "服裝工業",
+      "ccl": "423",
+      "cclName": "衣著與服裝縫紉",
+      "keywords": ["服裝設計", "穿搭", "縫紉", "打版", "編織"],
+      "relation": "exact"
+    },
+    {
+      "id": "ts97",
+      "clc": "TS97",
+      "clcName": "生活服務技術、飲食烹飪",
+      "ccl": "427",
+      "cclName": "飲食與烹飪",
+      "altCcl": ["420", "422"],
+      "keywords": ["食譜", "料理", "烹飪", "烘焙", "甜點", "家政", "收納整理"],
+      "relation": "exact",
+      "note": "台灣家政總論為 420、居住收納 422、烹飪食譜 427。"
+    },
+    {
+      "id": "tu",
+      "clc": "TU",
+      "clcName": "建築科學",
+      "ccl": "441",
+      "cclName": "土木與建築工程",
+      "altCcl": ["920"],
+      "keywords": ["建築", "土木工程", "結構工程", "都市計畫", "景觀建築"],
+      "relation": "one-to-many",
+      "note": "台灣工程施工面歸 441，建築美學、建築史與設計作品集歸 920。"
+    },
+    {
+      "id": "tv",
+      "clc": "TV",
+      "clcName": "水利工程",
+      "ccl": "443",
+      "cclName": "水利工程",
+      "keywords": ["水利", "水壩", "防洪", "水資源"],
+      "relation": "exact"
+    },
+    {
+      "id": "u-main",
+      "clc": "U",
+      "clcName": "交通運輸工程",
+      "ccl": "442",
+      "cclName": "道路與鐵路工程",
+      "altCcl": ["444", "447"],
+      "keywords": ["交通工程", "鐵道", "汽車", "船舶"],
+      "relation": "one-to-many"
+    },
+    {
+      "id": "u2",
+      "clc": "U2",
+      "clcName": "鐵路運輸",
+      "ccl": "442.2",
+      "cclName": "鐵路工程",
+      "keywords": ["鐵道", "火車", "高鐵", "捷運"],
+      "relation": "exact"
+    },
+    {
+      "id": "u4",
+      "clc": "U4",
+      "clcName": "公路運輸與汽車工程",
+      "ccl": "447.1",
+      "cclName": "汽車工程",
+      "altCcl": ["442.1"],
+      "keywords": ["汽車", "電動車", "機車", "道路工程", "駕駛"],
+      "relation": "exact"
+    },
+    {
+      "id": "u6",
+      "clc": "U6",
+      "clcName": "水路運輸與船舶工程",
+      "ccl": "444",
+      "cclName": "船舶工程",
+      "keywords": ["造船", "船舶", "航海"],
+      "relation": "exact"
+    },
+    {
+      "id": "v-main",
+      "clc": "V",
+      "clcName": "航空、航太",
+      "ccl": "447.7",
+      "cclName": "航空與太空工程",
+      "altCcl": ["447.9"],
+      "keywords": ["航空", "航太", "飛機", "無人機", "火箭", "太空探索"],
+      "relation": "exact"
+    },
+    {
+      "id": "v4",
+      "clc": "V4",
+      "clcName": "航太（太空飛行）",
+      "ccl": "447.9",
+      "cclName": "太空工程",
+      "keywords": ["太空", "火箭", "衛星", "太空人", "NASA"],
+      "relation": "exact"
+    },
+    {
+      "id": "x-main",
+      "clc": "X",
+      "clcName": "環境科學、安全科學",
+      "ccl": "445",
+      "cclName": "市政與環境工程",
+      "altCcl": ["367", "445.9"],
+      "keywords": ["環保", "環境保護", "永續發展", "ESG", "淨零碳排", "防災"],
+      "relation": "one-to-many",
+      "note": "台灣環境污染防治歸 445.9，生態環境理論歸 367。"
+    },
+    {
+      "id": "x5",
+      "clc": "X5",
+      "clcName": "環境污染及其防治",
+      "ccl": "445.9",
+      "cclName": "環境污染防治工程",
+      "keywords": ["空氣污染", "廢水處理", "垃圾回收", "碳中和", "環工"],
+      "relation": "exact"
+    },
+    {
+      "id": "z-main",
+      "clc": "Z",
+      "clcName": "綜合性圖書",
+      "ccl": "000",
+      "cclName": "總類",
+      "altCcl": ["040", "070", "080"],
+      "keywords": ["百科全書", "辭典", "年鑑", "叢書", "論文集"],
+      "relation": "exact"
+    },
+    {
+      "id": "z1",
+      "clc": "Z1",
+      "clcName": "叢書",
+      "ccl": "080",
+      "cclName": "叢書",
+      "keywords": ["叢書", "四庫全書", "全書"],
+      "relation": "exact"
+    },
+    {
+      "id": "z2",
+      "clc": "Z2",
+      "clcName": "百科全書、類書",
+      "ccl": "040",
+      "cclName": "類書與百科全書",
+      "keywords": ["百科全書", "類書", "常識大全", "大百科"],
+      "relation": "exact"
+    },
+    {
+      "id": "z3",
+      "clc": "Z3",
+      "clcName": "辭典",
+      "ccl": "046",
+      "cclName": "普通辭典",
+      "keywords": ["字典", "辭典", "詞典", "工具書"],
+      "relation": "exact"
+    },
+    {
+      "id": "z4",
+      "clc": "Z4",
+      "clcName": "論文集、全集、選集",
+      "ccl": "070",
+      "cclName": "普通論叢",
+      "keywords": ["論文集", "演講集", "文集"],
+      "relation": "exact"
+    },
+    {
+      "id": "z5",
+      "clc": "Z5",
+      "clcName": "年鑑、年刊",
+      "ccl": "058",
+      "cclName": "年鑑",
+      "keywords": ["年鑑", "年報"],
+      "relation": "exact"
+    },
+    {
+      "id": "z6",
+      "clc": "Z6",
+      "clcName": "期刊、連續性出版物",
+      "ccl": "050",
+      "cclName": "普通期刊",
+      "keywords": ["期刊", "雜誌", "學報"],
+      "relation": "exact"
+    },
+    {
+      "id": "z8",
+      "clc": "Z8",
+      "clcName": "圖書目錄、文摘、索引",
+      "ccl": "010",
+      "cclName": "目錄學",
+      "keywords": ["目錄學", "書目", "索引", "版本學", "古籍"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-030",
+      "clc": "Z121",
+      "clcName": "中國古籍綜合與國學",
+      "ccl": "030",
+      "cclName": "國學",
+      "altClc": ["K203", "B2"],
+      "keywords": ["國學", "漢學", "經史子集", "國學常識"],
+      "relation": "related",
+      "note": "台灣 030 專設「國學」類，中圖法無單獨國學類，視內容歸入中國文化史 K203、中國哲學 B2 或古籍叢書 Z121。"
+    },
+    {
+      "id": "ccl-090",
+      "clc": "B222",
+      "clcName": "儒家經典（經部）",
+      "ccl": "090",
+      "cclName": "群經",
+      "altClc": ["Z126.1", "I222.2"],
+      "keywords": ["四書五經", "易經", "詩經", "禮記", "春秋", "群經", "經學"],
+      "relation": "related",
+      "note": "台灣 090 專設「群經」類（易經 091、書經 092、詩經 093、禮類 094、春秋 095、四書 097）；中圖法分散於哲學 B22、詩歌 I222.2、史書 K22 等類。"
+    },
+    {
+      "id": "ccl-420",
+      "clc": "TS976",
+      "clcName": "家庭管理與家政",
+      "ccl": "420",
+      "cclName": "家政",
+      "altClc": ["G78"],
+      "keywords": ["家政", "居家生活", "整理收納", "家事", "育兒"],
+      "relation": "related",
+      "note": "台灣 420 涵蓋居家、衣著、烹飪、美容、家庭生活；中圖法多在 TS976（家庭服務）或 G78（家庭教育）。"
+    },
+    {
+      "id": "ccl-920",
+      "clc": "TU-09",
+      "clcName": "建築史與建築藝術",
+      "ccl": "920",
+      "cclName": "建築藝術",
+      "altClc": ["TU2"],
+      "keywords": ["建築美學", "建築史", "建築設計", "古蹟建築"],
+      "relation": "exact",
+      "note": "台灣將建築藝術與建築史歸於藝術類 920，與土木建築工程 441 區分。"
+    },
+    {
+      "id": "ccl-110",
+      "clc": "B1",
+      "clcName": "世界哲學與思想概說",
+      "ccl": "110",
+      "cclName": "思想學問概說",
+      "keywords": ["思想史", "治學方法", "學術概論"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-160",
+      "clc": "B08",
+      "clcName": "形上學與哲學派別",
+      "ccl": "160",
+      "cclName": "形上學",
+      "keywords": ["形上學", "存在論", "認識論", "宇宙論"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-400",
+      "clc": "T",
+      "clcName": "應用科學與工業技術總論",
+      "ccl": "400",
+      "cclName": "應用科學總論",
+      "keywords": ["應用科學", "科技總論", "專利", "發明"],
+      "relation": "broad"
+    },
+    {
+      "id": "ccl-480",
+      "clc": "F71",
+      "clcName": "商業各業與服務業",
+      "ccl": "480",
+      "cclName": "商業（各種營業）",
+      "keywords": ["零售業", "餐飲業", "旅館業", "服務業", "開店"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-490",
+      "clc": "F27",
+      "clcName": "商學與企業經營管理",
+      "ccl": "490",
+      "cclName": "商學總論",
+      "altClc": ["F7"],
+      "keywords": ["商學", "商業實務", "管理", "商業書信"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-530",
+      "clc": "K89",
+      "clcName": "風俗習慣與禮儀",
+      "ccl": "530",
+      "cclName": "禮俗",
+      "altClc": ["C95"],
+      "keywords": ["禮儀", "禮俗", "民族學", "民俗學", "節慶"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-620",
+      "clc": "K21",
+      "clcName": "中國斷代史",
+      "ccl": "620",
+      "cclName": "中國斷代史",
+      "altClc": ["K2"],
+      "keywords": ["斷代史", "朝代史", "中國歷史"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-630",
+      "clc": "K203",
+      "clcName": "中國文化史",
+      "ccl": "630",
+      "cclName": "中國文化史",
+      "keywords": ["中國文化史", "中華文明", "文化史"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-690",
+      "clc": "K928.9",
+      "clcName": "中國旅遊地理與遊記",
+      "ccl": "690",
+      "cclName": "中國遊記",
+      "keywords": ["中國旅遊", "遊記", "旅遊指南"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-700",
+      "clc": "K1",
+      "clcName": "世界史地",
+      "ccl": "700",
+      "cclName": "世界史地總論",
+      "altClc": ["K91"],
+      "keywords": ["世界史地", "世界歷史", "世界地理"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-750",
+      "clc": "K7",
+      "clcName": "美洲史",
+      "ccl": "750",
+      "cclName": "美洲史地",
+      "keywords": ["美洲史", "北美", "拉丁美洲"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-760",
+      "clc": "K4",
+      "clcName": "非洲史",
+      "ccl": "760",
+      "cclName": "非洲史地",
+      "keywords": ["非洲史", "埃及古文明", "非洲旅遊"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-770",
+      "clc": "K6",
+      "clcName": "大洋洲史",
+      "ccl": "770",
+      "cclName": "澳洲及大洋洲史地",
+      "keywords": ["澳洲", "紐西蘭", "大洋洲", "南極"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-840",
+      "clc": "I21",
+      "clcName": "中國作家別集",
+      "ccl": "840",
+      "cclName": "別集",
+      "keywords": ["別集", "個人全集", "詩文集"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-850",
+      "clc": "I2",
+      "clcName": "中國各體文學（詩詞曲散文小說）",
+      "ccl": "850",
+      "cclName": "中國各體文學",
+      "altClc": ["I24", "I26", "I22"],
+      "keywords": ["特種文學", "各體文學", "華文創作"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-860",
+      "clc": "I3",
+      "clcName": "亞洲文學",
+      "ccl": "860",
+      "cclName": "東方各國文學",
+      "keywords": ["東方文學", "亞洲文學", "東南亞文學", "印度文學"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-970",
+      "clc": "J7",
+      "clcName": "技藝、舞蹈與雜技",
+      "ccl": "970",
+      "cclName": "技藝",
+      "keywords": ["技藝", "茶道", "花藝", "舞蹈"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-980",
+      "clc": "J8",
+      "clcName": "戲劇與電影藝術",
+      "ccl": "980",
+      "cclName": "戲劇與電影",
+      "altClc": ["J9"],
+      "keywords": ["戲劇", "電影", "表演藝術"],
+      "relation": "exact"
+    },
+    {
+      "id": "ccl-990",
+      "clc": "G89",
+      "clcName": "休閒遊藝與戶外活動",
+      "ccl": "990",
+      "cclName": "遊藝與休閒活動",
+      "altClc": ["G8"],
+      "keywords": ["露營", "登山", "釣魚", "桌遊", "電玩", "休閒活動", "遊藝"],
+      "relation": "exact"
+    }
+  ]
+}

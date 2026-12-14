@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兩岸圖書分類號轉換器 v2.0｜中圖法 CLC ↔ 台灣中文圖書分類法 CCL（含複分規則引擎）</title>
+  <meta name="description" content="中國《中國圖書館分類法 (CLC)》與台灣《中文圖書分類法 (CCL 2007年版)》雙向分類號轉換、個位數與小數點細目、複分規則合成拆解引擎、舊版號辨識、繁簡同義詞檢索與批次 CSV 處理。" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <!-- __STANDALONE_THEME_FALLBACK__ -->
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .code-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.02em;
+    }
+    .tab-btn[aria-selected="true"],
+    .mode-pill[aria-pressed="true"],
+    .class-pill[aria-pressed="true"],
+    .sub-pill[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .fade-in {
+      animation: fadeIn 140ms ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- 頁首 -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">兩岸圖書分類號轉換器</h1>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-medium">
+            v2.0 · 含複分引擎與小數細目
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          中圖法（CLC 第五版）⇄ 台灣中文圖書分類法（CCL 2007年版）雙向轉換、複分規則合成拆解、000–999 細目與批次處理
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] shrink-0">
+        <span id="header-stats" class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] tabular-nums">
+          載入中…
+        </span>
+      </div>
+    </header>
+
+    <!-- 主分頁導覽 -->
+    <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist" aria-label="功能分頁">
+      <button id="tab-lookup" type="button" role="tab" aria-selected="true" data-tab="lookup"
+        class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer">
+        單筆轉換與檢索
+      </button>
+      <button id="tab-aux" type="button" role="tab" aria-selected="false" data-tab="aux"
+        class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer">
+        複分規則與合成器
+      </button>
+      <button id="tab-batch" type="button" role="tab" aria-selected="false" data-tab="batch"
+        class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer">
+        批次轉換 (CSV)
+      </button>
+      <button id="tab-browse" type="button" role="tab" aria-selected="false" data-tab="browse"
+        class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer">
+        分類樹與細目瀏覽
+      </button>
+      <button id="tab-custom" type="button" role="tab" aria-selected="false" data-tab="custom"
+        class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer">
+        自訂對照表
+        <span id="custom-count-badge" class="ml-1 text-xs px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] hidden">0</span>
+      </button>
+    </nav>
+
+    <!-- ==================== 分頁 1：單筆轉換與檢索 ==================== -->
+    <section id="panel-lookup" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="轉換方向">
+            <button type="button" class="mode-pill px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer transition" data-mode="auto" aria-pressed="true">自動辨識</button>
+            <button type="button" class="mode-pill px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer transition" data-mode="clc-to-ccl" aria-pressed="false">中圖法 → 台灣</button>
+            <button type="button" class="mode-pill px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer transition" data-mode="ccl-to-clc" aria-pressed="false">台灣 → 中圖法</button>
+            <button type="button" class="mode-pill px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer transition" data-mode="keyword" aria-pressed="false">主題關鍵字</button>
+          </div>
+          <span id="detected-badge" class="text-xs text-[var(--muted-foreground)]">輸入分類號、含複分細目、舊版號或主題詞</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1 min-w-0">
+            <input id="lookup-input" type="text" autocomplete="off"
+              placeholder="例如：330.9、495.04、861.57、520.931、733.24、673.2、O4-09、深度學習…"
+              class="w-full px-3.5 py-2.5 pr-9 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder-[var(--placeholder)] text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            <button id="lookup-clear" type="button" title="清除輸入"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs px-1.5 py-0.5 rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕</button>
+          </div>
+          <button id="lookup-submit" type="button"
+            class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shrink-0 cursor-pointer">
+            轉換 / 搜尋
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[var(--muted-foreground)] mr-1">新功能試試：</span>
+          <button type="button" class="sample-chip px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer code-badge" data-val="330.9" title="物理學史（去零複分）">330.9</button>
+          <button type="button" class="sample-chip px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer code-badge" data-val="495.04" title="會計辭典（留零複分）">495.04</button>
+          <button type="button" class="sample-chip px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer code-badge" data-val="861.57 4412" title="日本現代小說（文學文體複分）">861.57 4412</button>
+          <button type="button" class="sample-chip px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer code-badge" data-val="520.931" title="日本教育史（總論+分國串接）">520.931</button>
+          <button type="button" class="sample-chip px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer code-badge" data-val="733.24" title="台灣日治時期細目">733.24</button>
+          <button type="button" class="sample-chip px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer code-badge" data-val="673.2" title="賴永祥舊版台灣史地">673.2</button>
+          <button type="button" class="sample-chip px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer code-badge" data-val="O4-09" title="中圖法反向複分合成">O4-09</button>
+          <button type="button" class="sample-chip px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer" data-val="深度學習">深度學習</button>
+        </div>
+
+        <div id="history-bar" class="hidden flex flex-wrap items-center gap-1.5 text-xs pt-2 border-t border-[var(--card-border)]">
+          <span class="text-[var(--muted-foreground)] mr-1">最近查詢：</span>
+          <div id="history-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div id="lookup-results" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== 分頁 2：複分規則與互動合成器 ==================== -->
+    <section id="panel-aux" class="hidden space-y-4">
+      <!-- 互動合成試算器 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">台灣 CCL 複分合成試算器</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">選擇主類號與複分表，即時示範「去零／留零」合成規則並產生對應的中圖法號碼</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="sub-pill px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-synth-type="form" aria-pressed="true">總論複分（表 1）</button>
+            <button type="button" class="sub-pill px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-synth-type="litGenre" aria-pressed="false">各國文學文體</button>
+            <button type="button" class="sub-pill px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-synth-type="region" aria-pressed="false">世界分國區域</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-[var(--muted-foreground)] mb-1" for="synth-base">1. 選擇台灣主類號</label>
+            <select id="synth-base" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-[var(--muted-foreground)] mb-1" for="synth-aux">2. 選擇複分代碼</label>
+            <select id="synth-aux" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm"></select>
+          </div>
+          <div id="synth-region-wrap">
+            <label class="block text-xs text-[var(--muted-foreground)] mb-1" for="synth-region">3. 串接世界分國（選填，僅 .09/.9）</label>
+            <select id="synth-region" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm"></select>
+          </div>
+        </div>
+
+        <div id="synth-preview" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]"></div>
+      </div>
+
+      <!-- 複分表速查手冊 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-semibold">複分表與版次異動速查</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="aux-ref-btn px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer" data-ref="form">表 1：總論複分</button>
+            <button type="button" class="aux-ref-btn px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-ref="lit">各國文學文體</button>
+            <button type="button" class="aux-ref-btn px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-ref="region">表 5：世界分國</button>
+            <button type="button" class="aux-ref-btn px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-ref="period">表 2：中國時代</button>
+            <button type="button" class="aux-ref-btn px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-ref="legacy">舊版→2007異動</button>
+          </div>
+        </div>
+        <div id="aux-ref-body" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：批次轉換 ==================== -->
+    <section id="panel-batch" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">批次分類號轉換</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">支援單純號碼、完整索書號、複分細目與 <code class="code-badge">分類號,書名</code> CSV / TSV 格式</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+              匯入 CSV / TXT
+              <input id="batch-file" type="file" accept=".csv,.txt,.tsv" class="hidden" />
+            </label>
+            <button id="batch-load-sample" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">載入範例清單</button>
+          </div>
+        </div>
+
+        <textarea id="batch-input" rows="6"
+          placeholder="範例：&#10;330.9, 物理學史&#10;495.04, 會計辭典&#10;861.57 4412, 日本現代長篇小說&#10;520.931, 日本教育制度史&#10;673.2, 舊版台灣史地&#10;312.835, 深度學習實戰&#10;O4-09, 物理學史（中圖法）"
+          class="w-full p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder-[var(--placeholder)] text-xs sm:text-sm code-badge focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="text-[var(--muted-foreground)]" for="batch-direction">轉換方向：</label>
+            <select id="batch-direction" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+              <option value="auto">自動逐行辨識</option>
+              <option value="clc-to-ccl">全部視為中圖法 → 台灣</option>
+              <option value="ccl-to-clc">全部視為台灣 → 中圖法</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="batch-run" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">開始批次轉換</button>
+            <button id="batch-export-csv" type="button" disabled class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed">下載 CSV</button>
+            <button id="batch-export-json" type="button" disabled class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed">下載 JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="batch-output" class="hidden space-y-3">
+        <div id="batch-stats" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">輸入分類號</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">備註 / 書名</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">匹配狀態</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">主要轉換結果</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">目標類目名稱</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">複分拆解 / 備選</th>
+                </tr>
+              </thead>
+              <tbody id="batch-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：分類樹與細目瀏覽 ==================== -->
+    <section id="panel-browse" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="browse-sys-ccl" type="button" aria-pressed="true" class="class-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">台灣分類法 10 大類 (000–999)</button>
+            <button id="browse-sys-clc" type="button" aria-pressed="false" class="class-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">中圖法 22 大類 (A–Z)</button>
+          </div>
+          <input id="browse-filter" type="text" placeholder="在目前大類中篩選關鍵字或號碼…"
+            class="w-full sm:w-64 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder-[var(--placeholder)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+
+        <div id="browse-layer-bar" class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[var(--muted-foreground)] mr-1">層級篩選：</span>
+          <button type="button" class="layer-pill px-2.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer" data-layer="all">全部類目</button>
+          <button type="button" class="layer-pill px-2.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-layer="unit">僅個位數主表（三位數）</button>
+          <button type="button" class="layer-pill px-2.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-layer="decimal">僅小數點細目</button>
+        </div>
+
+        <div id="browse-main-classes" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div id="browse-class-header" class="px-4 py-3 border-b border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] flex flex-wrap items-center justify-between gap-2"></div>
+        <div id="browse-entries" class="divide-y divide-[var(--card-border)]"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 5：自訂對照表 ==================== -->
+    <section id="panel-custom" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-semibold">新增單筆自訂規則</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">自訂規則優先權最高（高於內建固有細目與複分合成），適合館內特藏細分。</p>
+          </div>
+          <form id="custom-add-form" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1" for="c-clc">中圖法分類號 *</label>
+                <input id="c-clc" required placeholder="例如 TP312PY" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm code-badge" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1" for="c-ccl">台灣分類號 *</label>
+                <input id="c-ccl" required placeholder="例如 312.932" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm code-badge" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1" for="c-clc-name">中圖法類目名稱</label>
+                <input id="c-clc-name" placeholder="例如 Python 語言" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1" for="c-ccl-name">台灣類目名稱</label>
+                <input id="c-ccl-name" placeholder="例如 Python 程式設計" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1" for="c-keywords">搜尋關鍵字（逗號分隔）</label>
+              <input id="c-keywords" placeholder="例如 Python, 爬蟲, 腳本語言" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1" for="c-note">編目備註</label>
+              <input id="c-note" placeholder="選填：館藏處理原則說明" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs sm:text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">加入自訂對照規則</button>
+          </form>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-semibold">批次匯入 / 匯出對照庫</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">支援 JSON 陣列或 CSV（<code class="code-badge">clc,clcName,ccl,cclName,keywords,note</code>）</p>
+          </div>
+          <textarea id="custom-import-text" rows="5"
+            placeholder="clc,clcName,ccl,cclName,keywords,note&#10;TP312PY,Python語言,312.932,Python程式語言,Python;爬蟲,範例規則"
+            class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder-[var(--placeholder)] text-xs code-badge"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="custom-import-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">匯入貼上內容</button>
+            <label class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+              從檔案匯入 JSON / CSV
+              <input id="custom-import-file" type="file" accept=".json,.csv,.txt" class="hidden" />
+            </label>
+          </div>
+          <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-[var(--muted-foreground)]">備份完整對照表（內建 + 自訂）：</span>
+            <div class="flex gap-2">
+              <button id="export-all-json" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">匯出 JSON</button>
+              <button id="export-all-csv" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">匯出 CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">目前已啟用的自訂規則</h3>
+          <button id="custom-clear-all" type="button" class="text-xs text-[var(--error)] hover:underline cursor-pointer hidden">清空全部自訂規則</button>
+        </div>
+        <div id="custom-list" class="divide-y divide-[var(--card-border)]"></div>
+      </div>
+    </section>
+
+    <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-3.5 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] shadow-lg"></div>
+  </div>
+
+  <script>
+    const MERGED_DATASET = /* __DATASET_JSON__ */;
+
+    /* __CONVERTER_ENGINE__ */
+
+    // ==================== 應用程式狀態與初始化 ====================
+    const STORAGE_KEY_CUSTOM = 'clc_ccl_custom_rules_v2';
+    const STORAGE_KEY_HISTORY = 'clc_ccl_history_v2';
+
+    let customRules = [];
+    let searchHistory = [];
+    try {
+      const savedCustom = localStorage.getItem(STORAGE_KEY_CUSTOM);
+      if (savedCustom) customRules = JSON.parse(savedCustom);
+      const savedHist = localStorage.getItem(STORAGE_KEY_HISTORY);
+      if (savedHist) searchHistory = JSON.parse(savedHist);
+    } catch (_) {}
+
+    const converter = new ClassificationConverter(MERGED_DATASET, customRules);
+
+    let currentTab = 'lookup';
+    let lookupMode = 'auto';
+    let browseSystem = 'ccl';
+    let browseSelectedClass = '7';
+    let browseLayerFilter = 'all';
+    let synthType = 'form';
+    let activeAuxRef = 'form';
+    let lastBatchResults = [];
+
+    const esc = (str) =>
+      String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`已複製：${text}`);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(`已複製：${text}`);
+      }
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function saveCustomRules() {
+      converter.setCustomEntries(customRules);
+      try { localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customRules)); } catch (_) {}
+      updateHeaderStats();
+      renderCustomList();
+    }
+
+    function addHistory(term) {
+      const t = String(term || '').trim();
+      if (!t) return;
+      searchHistory = [t, ...searchHistory.filter((x) => x !== t)].slice(0, 8);
+      try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(searchHistory)); } catch (_) {}
+      renderHistory();
+    }
+
+    function updateHeaderStats() {
+      const builtIn = MERGED_DATASET.entries.length;
+      const custom = customRules.length;
+      document.getElementById('header-stats').textContent =
+        custom > 0
+          ? `內建 ${builtIn} 條 + 自訂 ${custom} 條 + 4 套複分表`
+          : `內建 ${builtIn} 條細目 + 4 套複分表`;
+      const badge = document.getElementById('custom-count-badge');
+      badge.textContent = String(custom);
+      badge.classList.toggle('hidden', custom === 0);
+    }
+
+    function renderHistory() {
+      const bar = document.getElementById('history-bar');
+      const list = document.getElementById('history-list');
+      bar.classList.toggle('hidden', searchHistory.length === 0);
+      list.innerHTML = searchHistory
+        .map((item) => `<button type="button" class="history-chip px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 cursor-pointer" data-val="${esc(item)}">${esc(item)}</button>`)
+        .join('');
+    }
+
+    // ==================== 分頁切換 ====================
+    function switchTab(tabName) {
+      currentTab = tabName;
+      ['lookup', 'aux', 'batch', 'browse', 'custom'].forEach((t) => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`tab-${t}`).setAttribute('aria-selected', t === tabName ? 'true' : 'false');
+      });
+      if (tabName === 'aux') { renderSynthControls(); renderAuxRefTable(); }
+      if (tabName === 'browse') renderBrowse();
+      if (tabName === 'custom') renderCustomList();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    // ==================== 分頁 1：單筆轉換與檢索 ====================
+    const lookupInput = document.getElementById('lookup-input');
+    const lookupClear = document.getElementById('lookup-clear');
+    const detectedBadge = document.getElementById('detected-badge');
+    const lookupResults = document.getElementById('lookup-results');
+
+    function matchBadgeHtml(matchType) {
+      if (matchType === 'exact') {
+        return `<span class="text-xs px-2 py-0.5 rounded-full font-medium border border-[var(--success)] text-[var(--success)]">精確對應</span>`;
+      }
+      if (matchType === 'synthesized') {
+        return `<span class="text-xs px-2 py-0.5 rounded-full font-medium border border-[var(--primary)] text-[var(--primary)] bg-[var(--accent)]">規則合成對應</span>`;
+      }
+      if (matchType === 'prefix') {
+        return `<span class="text-xs px-2 py-0.5 rounded-full font-medium border border-[var(--warning)] text-[var(--warning)]">上級前綴對應</span>`;
+      }
+      if (matchType === 'main-class') {
+        return `<span class="text-xs px-2 py-0.5 rounded-full font-medium border border-[var(--warning)] text-[var(--warning)]">大類回退對應</span>`;
+      }
+      return `<span class="text-xs px-2 py-0.5 rounded-full font-medium border border-[var(--error)] text-[var(--error)]">未找到對應</span>`;
+    }
+
+    function renderLookupEmptyState() {
+      lookupResults.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="space-y-1">
+            <div class="font-semibold">1. 雙向複分規則合成引擎</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              支援總論複分自動去零／留零（<code class="code-badge">330.9 ⇄ O4-09</code>、<code class="code-badge">495.04 ⇄ F23-61</code>）、各國文學文體（<code class="code-badge">861.57 ⇄ I313.45</code>）與世界分國串接（<code class="code-badge">520.931 → G531.3</code>）。
+            </p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold">2. 完整 000–999 主表與高頻小數細目</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              涵蓋台灣 CCL 個位數完整「目」，並深度建置台灣史地（<code class="code-badge">733.1–733.9</code>）、AI/電腦（<code class="code-badge">312.835–312.99</code>）、財經法律醫療等小數細目，固有細目優先於通則。
+            </p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold">3. 舊版號自動提醒與繁簡檢索</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              輸入賴永祥舊版號碼（如 <code class="code-badge">673.2</code>、<code class="code-badge">471.5</code>）自動轉譯為 2007 年版並提示異動；支援繁簡與兩岸術語（如「深度学习」「市场营销」）同義查詢。
+            </p>
+          </div>
+        </div>`;
+    }
+
+    function runLookup(recordHistory = false) {
+      const raw = lookupInput.value.trim();
+      lookupClear.classList.toggle('hidden', !raw);
+      if (!raw) {
+        detectedBadge.textContent = '輸入分類號、含複分細目、舊版號或主題詞';
+        renderLookupEmptyState();
+        return;
+      }
+      if (recordHistory) addHistory(raw);
+
+      const fm = lookupMode === 'clc-to-ccl' ? 'clc' : lookupMode === 'ccl-to-clc' ? 'ccl' : lookupMode === 'keyword' ? 'keyword' : 'auto';
+      const parsed = parseInput(raw, fm);
+
+      if (parsed.type === 'keyword') {
+        detectedBadge.textContent = '偵測模式：主題關鍵字檢索（支援繁簡與兩岸同義詞）';
+        renderKeywordResults(raw, converter.searchByKeyword(raw, 40));
+        return;
+      }
+      if (parsed.type === 'invalid') {
+        detectedBadge.textContent = '格式提示：與目前指定的轉換方向不符';
+        lookupResults.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2 fade-in"><div class="text-sm font-semibold text-[var(--error)]">輸入格式與所選模式不符</div><p class="text-xs text-[var(--muted-foreground)]">建議切換回「自動辨識」或「主題關鍵字」。</p></div>`;
+        return;
+      }
+      detectedBadge.textContent = parsed.type === 'clc'
+        ? '偵測系統：中國《中圖法 CLC》→ 台灣《中文圖書分類法 CCL》'
+        : '偵測系統：台灣《中文圖書分類法 CCL》→ 中國《中圖法 CLC》';
+      renderConversionResult(converter.convertCode(raw, lookupMode));
+    }
+
+    function renderConversionResult(res) {
+      if (!res.ok || !res.primary) {
+        lookupResults.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2 fade-in"><div class="text-sm font-semibold text-[var(--error)]">找不到對應的分類號</div><p class="text-xs text-[var(--muted-foreground)]">請確認號碼格式，或改以「主題關鍵字」搜尋類目名稱。</p></div>`;
+        return;
+      }
+
+      const p = res.primary;
+      const fromLabel = res.fromSystem === 'clc' ? '中國《中圖法 CLC》' : '台灣《中文圖書分類法 CCL》';
+      const toLabel = res.toSystem === 'clc' ? '中國《中圖法 CLC》' : '台灣《中文圖書分類法 CCL》';
+
+      const legacyHtml = res.legacyNotice
+        ? `<div class="text-xs px-3 py-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--warning)] text-[var(--foreground)] space-y-0.5">
+            <div class="font-semibold text-[var(--warning)]">舊版分類號轉譯提醒（賴永祥舊版 → 國圖 2007 年版）</div>
+            <div>已自動將舊版 <code class="code-badge font-bold">${esc(res.legacyNotice.legacyCode)}</code> 對應至新版 <code class="code-badge font-bold text-[var(--primary)]">${esc(res.legacyNotice.modernCode)}</code>。${esc(res.legacyNotice.note)}</div>
+          </div>`
+        : '';
+
+      const synthHtml = res.synthesisSteps && res.synthesisSteps.length
+        ? `<div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--primary)] space-y-2">
+            <div class="text-xs font-semibold text-[var(--primary)]">複分規則拆解與合成公式</div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              ${res.synthesisSteps
+                .map(
+                  (st, i) => `
+                  ${i > 0 ? '<span class="font-bold text-[var(--muted-foreground)]">＋</span>' : ''}
+                  <div class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <div class="text-[11px] text-[var(--muted-foreground)]">${esc(st.table || '主表類號')}</div>
+                    <div><code class="code-badge font-bold">${esc(st.source)}</code> ${esc(st.label)} <span class="text-[var(--muted-foreground)]">→</span> <code class="code-badge font-bold text-[var(--primary)]">${esc(st.target)}</code></div>
+                  </div>`
+                )
+                .join('')}
+              <span class="font-bold text-[var(--muted-foreground)]">＝</span>
+              <div class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+                <span class="code-badge">${esc(p.targetCode)}</span>
+              </div>
+            </div>
+          </div>`
+        : '';
+
+      const prefixNoteHtml =
+        res.matchType !== 'exact' && res.matchType !== 'synthesized'
+          ? `<div class="text-xs px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              以最長前綴 <strong class="code-badge">${esc(res.matchedPrefix)}</strong> 匹配成功${
+                res.unmatchedTail ? `；未匹配細分尾碼為 <code class="code-badge font-semibold">${esc(res.unmatchedTail)}</code>，建議依館內複分表人工確認。` : '。'
+              }
+            </div>`
+          : '';
+
+      const suffixHtml = res.parsed.suffix
+        ? `<div class="flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div>
+              <span class="text-[var(--muted-foreground)]">保留索書號後段：</span>
+              <code class="code-badge font-semibold">${esc(res.parsed.suffix)}</code>
+              <span class="mx-1 text-[var(--muted-foreground)]">→</span>
+              <code class="code-badge font-bold text-[var(--primary)]">${esc(p.callNumberPreview)}</code>
+            </div>
+            <button type="button" class="copy-btn px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-copy="${esc(p.callNumberPreview)}">複製完整索書號</button>
+          </div>`
+        : '';
+
+      const noteHtml = p.note
+        ? `<div class="text-xs text-[var(--muted-foreground)] leading-relaxed px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <span class="font-semibold text-[var(--foreground)]">編目對照說明：</span>${esc(p.note)}
+          </div>`
+        : '';
+
+      const hierarchyHtml = res.hierarchy.length
+        ? `<div class="flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+            <span class="font-medium text-[var(--foreground)]">類目階層：</span>
+            ${res.hierarchy
+              .map((h, idx) => `${idx > 0 ? '<span>›</span>' : ''}<button type="button" class="inline-lookup hover:underline text-[var(--link)] cursor-pointer" data-val="${esc(h.code)}"><span class="code-badge font-medium">${esc(h.code)}</span> ${esc(h.name)}</button>`)
+              .join('')}
+          </div>`
+        : '';
+
+      const alts = res.candidates.slice(1);
+      const altsHtml = alts.length
+        ? `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-semibold">其他候選 / 一對多對應類目（共 ${alts.length} 項）</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">依書籍主題側重選用</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${alts
+                .map((c) => `
+                <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-start justify-between gap-2">
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex items-center gap-2">
+                      <span class="code-badge text-sm font-bold text-[var(--primary)]">${esc(c.targetCode)}</span>
+                      <span class="text-xs font-medium truncate">${esc(c.targetName)}</span>
+                    </div>
+                    ${c.note ? `<p class="text-xs text-[var(--muted-foreground)]">${esc(c.note)}</p>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" class="copy-btn text-xs px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-copy="${esc(c.targetCode)}">複製</button>
+                    <button type="button" class="inline-lookup text-xs px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-val="${esc(c.targetCode)}">反查</button>
+                  </div>
+                </div>`)
+                .join('')}
+            </div>
+          </div>`
+        : '';
+
+      lookupResults.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${matchBadgeHtml(res.matchType)}
+              ${p.isCustom ? '<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">自訂規則</span>' : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="inline-lookup text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-val="${esc(p.targetCode)}">反向驗證 (${esc(p.targetCode)})</button>
+              <button type="button" class="copy-btn text-xs px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer" data-copy="${esc(p.targetCode)}">複製目標分類號</button>
+            </div>
+          </div>
+
+          ${legacyHtml}
+
+          <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-stretch">
+            <div class="md:col-span-5 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between space-y-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">${fromLabel}</div>
+              <div>
+                <div class="code-badge text-2xl sm:text-3xl font-bold tracking-tight">${esc(res.parsed.classCode)}</div>
+                <div class="text-sm font-medium mt-1">${esc(p.sourceName)}</div>
+              </div>
+            </div>
+            <div class="md:col-span-1 flex items-center justify-center text-lg font-bold text-[var(--muted-foreground)] select-none">
+              <span class="hidden md:inline">→</span><span class="md:hidden">↓</span>
+            </div>
+            <div class="md:col-span-5 p-4 rounded-xl bg-[var(--background)] border-2 border-[var(--primary)] flex flex-col justify-between space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">${toLabel}</span>
+                <span class="text-xs font-semibold text-[var(--primary)]">建議對應</span>
+              </div>
+              <div>
+                <div class="code-badge text-2xl sm:text-3xl font-bold tracking-tight text-[var(--primary)]">${esc(p.targetCode)}</div>
+                <div class="text-sm font-medium mt-1">${esc(p.targetName)}</div>
+              </div>
+            </div>
+          </div>
+
+          ${synthHtml}
+          ${prefixNoteHtml}
+          ${suffixHtml}
+          ${noteHtml}
+          ${hierarchyHtml}
+        </div>
+        ${altsHtml}`;
+    }
+
+    function renderKeywordResults(query, hits) {
+      if (!hits.length) {
+        lookupResults.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2 fade-in"><div class="text-sm font-semibold">找不到與「${esc(query)}」相關的類目</div><p class="text-xs text-[var(--muted-foreground)]">請嘗試更通用的學科詞（如「心理」「台灣史」「ETF」「烘焙」「資安」），或至「分類樹與細目瀏覽」查找。</p></div>`;
+        return;
+      }
+      lookupResults.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden fade-in">
+          <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-semibold">主題關鍵字「${esc(query)}」找到 ${hits.length} 筆對應類目</span>
+            <span class="text-xs text-[var(--muted-foreground)]">點擊分類號可查看階層與編目說明</span>
+          </div>
+          <div class="divide-y divide-[var(--card-border)]">
+            ${hits.map(({ entry }) => `
+              <div class="p-3.5 sm:p-4 hover:bg-[var(--background)] transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1 min-w-0">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs text-[var(--muted-foreground)]">台灣分類</span>
+                      <button type="button" class="inline-lookup code-badge text-sm font-bold text-[var(--primary)] hover:underline cursor-pointer" data-val="${esc(entry.ccl)}">${esc(entry.ccl)}</button>
+                      <button type="button" class="copy-btn text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" data-copy="${esc(entry.ccl)}">複製</button>
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium">${esc(entry.cclName)}</div>
+                  </div>
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs text-[var(--muted-foreground)]">中圖法</span>
+                      <button type="button" class="inline-lookup code-badge text-sm font-bold text-[var(--primary)] hover:underline cursor-pointer" data-val="${esc(entry.clc)}">${esc(entry.clc)}</button>
+                      <button type="button" class="copy-btn text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" data-copy="${esc(entry.clc)}">複製</button>
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium">${esc(entry.clcName)}</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1 sm:max-w-xs sm:justify-end">
+                  ${(entry.keywords || []).slice(0, 4).map((kw) => `<span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${esc(kw)}</span>`).join('')}
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    document.body.addEventListener('click', (e) => {
+      const cp = e.target.closest('.copy-btn');
+      if (cp) { copyText(cp.dataset.copy); return; }
+      const lk = e.target.closest('.inline-lookup, .sample-chip, .history-chip');
+      if (lk) {
+        if (currentTab !== 'lookup') switchTab('lookup');
+        lookupMode = 'auto';
+        document.querySelectorAll('.mode-pill').forEach((p) => p.setAttribute('aria-pressed', p.dataset.mode === 'auto' ? 'true' : 'false'));
+        lookupInput.value = lk.dataset.val;
+        runLookup(true);
+        lookupInput.focus();
+      }
+    });
+
+    document.querySelectorAll('.mode-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        lookupMode = pill.dataset.mode;
+        document.querySelectorAll('.mode-pill').forEach((p) => p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'));
+        runLookup(false);
+      });
+    });
+
+    lookupInput.addEventListener('input', () => runLookup(false));
+    lookupInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runLookup(true); });
+    document.getElementById('lookup-submit').addEventListener('click', () => runLookup(true));
+    lookupClear.addEventListener('click', () => { lookupInput.value = ''; runLookup(false); lookupInput.focus(); });
+
+    // ==================== 分頁 2：複分規則與互動合成器 ====================
+    const synthBaseSel = document.getElementById('synth-base');
+    const synthAuxSel = document.getElementById('synth-aux');
+    const synthRegSel = document.getElementById('synth-region');
+    const synthRegWrap = document.getElementById('synth-region-wrap');
+    const synthPreviewBox = document.getElementById('synth-preview');
+
+    document.querySelectorAll('[data-synth-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        synthType = btn.dataset.synthType;
+        document.querySelectorAll('[data-synth-type]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        renderSynthControls();
+      });
+    });
+
+    function renderSynthControls() {
+      const aux = MERGED_DATASET.auxTables;
+      const units = MERGED_DATASET.entries.filter((e) => e.layer === 'unit');
+
+      if (synthType === 'form') {
+        const sampleBases = ['330', '310', '520', '495', '584', '413', '170', '910', '550', '580'];
+        const opts = sampleBases
+          .map((code) => units.find((u) => u.ccl === code))
+          .filter(Boolean);
+        synthBaseSel.innerHTML = opts
+          .map((u) => `<option value="${esc(u.ccl)}">${esc(u.ccl)} ${esc(u.cclName)}（${u.formZero === 'strip' ? '去零' : '留零'}）</option>`)
+          .join('');
+        synthAuxSel.innerHTML = aux.formSubdivisions
+          .map((f) => `<option value="${esc(f.cclCode)}">.${esc(f.cclCode)} / .${esc(f.cclStrip)} ${esc(f.name)}（CLC ${esc(f.clcCode)}）</option>`)
+          .join('');
+        synthAuxSel.value = '09';
+        synthRegSel.innerHTML = `<option value="">（不串接地區）</option>` +
+          aux.worldRegions.map((r) => `<option value="${esc(r.cclCode)}">${esc(r.cclCode)} ${esc(r.name)}</option>`).join('');
+        synthRegWrap.classList.remove('hidden');
+      } else if (synthType === 'litGenre') {
+        const litUnits = units.filter((u) => (u.aux || []).includes('litGenre'));
+        synthBaseSel.innerHTML = litUnits
+          .map((u) => `<option value="${esc(u.ccl)}">${esc(u.ccl)} ${esc(u.cclName)}（${esc(u.clc)}）</option>`)
+          .join('');
+        synthAuxSel.innerHTML = aux.literatureGenres
+          .map((g) => `<option value="${esc(g.cclSuffix)}">.${esc(g.cclSuffix)} ${esc(g.name)}（CLC ${esc(g.clcSuffix)}）</option>`)
+          .join('');
+        synthAuxSel.value = '57';
+        synthRegWrap.classList.add('hidden');
+      } else {
+        const regUnits = units.filter((u) => (u.aux || []).includes('region'));
+        synthBaseSel.innerHTML = regUnits
+          .map((u) => `<option value="${esc(u.ccl)}">${esc(u.ccl)} ${esc(u.cclName)}（${esc(u.clc)}）</option>`)
+          .join('');
+        synthAuxSel.innerHTML = aux.worldRegions
+          .map((r) => `<option value="${esc(r.cclCode)}">.${esc(r.cclCode)} ${esc(r.name)}（CLC ${esc(r.clcCode)}）</option>`)
+          .join('');
+        synthAuxSel.value = '31';
+        synthRegWrap.classList.add('hidden');
+      }
+      updateSynthPreview();
+    }
+
+    function updateSynthPreview() {
+      const base = synthBaseSel.value;
+      const auxCode = synthAuxSel.value;
+      const regCode = synthType === 'form' && auxCode === '09' ? synthRegSel.value : '';
+      if (synthType === 'form') {
+        synthRegSel.disabled = auxCode !== '09';
+      }
+      const res = converter.synthesizePreview(base, synthType, auxCode, regCode);
+      if (!res) { synthPreviewBox.innerHTML = ''; return; }
+      const ruleText =
+        res.zeroRule === 'strip'
+          ? '主號尾數為 0 → 套用「去零規則」（省略一個 0）'
+          : res.zeroRule === 'keep'
+            ? '主號尾數非 0 → 套用「保留零規則」（接 .0x 避免與固有細目衝突）'
+            : '專類直接接碼複分';
+      synthPreviewBox.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">${esc(ruleText)}</div>
+            <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-bold">
+              <span class="code-badge text-[var(--primary)]">${esc(res.cclResult)}</span>
+              <span class="text-[var(--muted-foreground)] text-sm">⇄</span>
+              <span class="code-badge text-[var(--foreground)]">${esc(res.clcResult)}</span>
+              <span class="text-xs sm:text-sm font-medium text-[var(--muted-foreground)]">（${esc(res.desc)}）</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="copy-btn text-xs px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer" data-copy="${esc(res.cclResult)}">複製台灣號</button>
+            <button type="button" class="inline-lookup text-xs px-2.5 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer" data-val="${esc(res.cclResult)}">帶入轉換測試</button>
+          </div>
+        </div>`;
+    }
+
+    synthBaseSel.addEventListener('change', updateSynthPreview);
+    synthAuxSel.addEventListener('change', updateSynthPreview);
+    synthRegSel.addEventListener('change', updateSynthPreview);
+
+    document.querySelectorAll('.aux-ref-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeAuxRef = btn.dataset.ref;
+        document.querySelectorAll('.aux-ref-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-[var(--primary)]', active);
+          b.classList.toggle('text-[var(--primary-foreground)]', active);
+          b.classList.toggle('bg-[var(--background)]', !active);
+          b.classList.toggle('text-[var(--foreground)]', !active);
+        });
+        renderAuxRefTable();
+      });
+    });
+
+    function renderAuxRefTable() {
+      const aux = MERGED_DATASET.auxTables;
+      const body = document.getElementById('aux-ref-body');
+      let headers = [];
+      let rows = [];
+
+      if (activeAuxRef === 'form') {
+        headers = ['台灣保留零碼', '台灣去零碼', '複分意義', '中圖法對應', '編目說明'];
+        rows = aux.formSubdivisions.map((f) => [`.${f.cclCode}`, `.${f.cclStrip}`, f.name, `${f.clcCode} ${f.clcName}`, f.note || '']);
+      } else if (activeAuxRef === 'lit') {
+        headers = ['台灣文體碼', '台灣文體名稱', '中圖法對應碼', '中圖法名稱', '試查範例'];
+        rows = aux.literatureGenres.map((g) => [`.${g.cclSuffix}`, g.name, g.clcSuffix, g.clcName, `861.${g.cclSuffix}`]);
+      } else if (activeAuxRef === 'region') {
+        headers = ['台灣分國碼', '國家 / 地區', '中圖法地區碼', '中圖法對應', '教育試查範例'];
+        rows = aux.worldRegions.map((r) => [r.cclCode, r.name, r.clcCode, r.clcName, `520.9${r.cclCode}`]);
+      } else if (activeAuxRef === 'period') {
+        headers = ['台灣時代碼', '歷史時期', '中圖法時代碼', '中圖法對應', '詩歌試查範例'];
+        rows = aux.chinaPeriods.map((p) => [`.${p.cclCode}`, p.name, p.clcCode, p.clcName, `851.${p.cclCode}`]);
+      } else {
+        headers = ['舊版分類號', '2007 新版號', '異動說明', '', '試查舊號'];
+        rows = aux.legacyCclMap.map((m) => [m.legacy, m.modern, m.note, '', m.legacy]);
+      }
+
+      body.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+              ${headers.map((h) => `<th class="py-2 px-3 font-semibold whitespace-nowrap">${esc(h)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            ${rows.map((r) => `
+              <tr class="hover:bg-[var(--background)]">
+                <td class="py-2 px-3 code-badge font-bold text-[var(--primary)] whitespace-nowrap">${esc(r[0])}</td>
+                <td class="py-2 px-3 font-medium whitespace-nowrap">${esc(r[1])}</td>
+                <td class="py-2 px-3">${esc(r[2])}</td>
+                <td class="py-2 px-3 code-badge whitespace-nowrap">${esc(r[3])}</td>
+                <td class="py-2 px-3 whitespace-nowrap">
+                  ${activeAuxRef === 'form' ? `<span class="text-xs text-[var(--muted-foreground)]">${esc(r[4])}</span>` : `<button type="button" class="inline-lookup code-badge text-xs px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-val="${esc(r[4])}">${esc(r[4])}</button>`}
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    // ==================== 分頁 3：批次轉換 ====================
+    const batchInput = document.getElementById('batch-input');
+    const batchDir = document.getElementById('batch-direction');
+    const batchCsvBtn = document.getElementById('batch-export-csv');
+    const batchJsonBtn = document.getElementById('batch-export-json');
+
+    document.getElementById('batch-load-sample').addEventListener('click', () => {
+      batchInput.value = [
+        '分類號,書名',
+        '330.9,物理學發展史（去零複分）',
+        '495.04,現代會計學辭典（留零複分）',
+        '861.57 4412,日本現代推理小說（文學文體複分）',
+        '520.931,日本戰後教育制度（總論+分國串接）',
+        '673.2,台灣地方志（舊版號轉譯）',
+        '733.24,台灣日治時期經濟史（台灣史細目）',
+        '312.835,深度學習與 Transformer 實戰',
+        'O4-09,物理學史（中圖法反向合成）',
+        'I313.45/210,日本當代小說（中圖法反向合成）'
+      ].join('\n');
+      runBatch();
+    });
+
+    document.getElementById('batch-file').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { batchInput.value = String(reader.result || ''); runBatch(); showToast(`已載入檔案：${file.name}`); };
+      reader.readAsText(file, 'UTF-8');
+      e.target.value = '';
+    });
+
+    function runBatch() {
+      const text = batchInput.value.trim();
+      if (!text) { showToast('請先貼上分類號或上傳檔案'); return; }
+      const { results, stats } = converter.convertBatch(text, batchDir.value);
+      lastBatchResults = results;
+      batchCsvBtn.disabled = results.length === 0;
+      batchJsonBtn.disabled = results.length === 0;
+      document.getElementById('batch-output').classList.remove('hidden');
+      document.getElementById('batch-stats').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3"><div class="text-xs text-[var(--muted-foreground)]">總筆數</div><div class="text-xl font-bold tabular-nums">${stats.total}</div></div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3"><div class="text-xs text-[var(--muted-foreground)]">精確對應</div><div class="text-xl font-bold tabular-nums text-[var(--success)]">${stats.exact}</div></div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3"><div class="text-xs text-[var(--muted-foreground)]">規則合成</div><div class="text-xl font-bold tabular-nums text-[var(--primary)]">${stats.synthesized}</div></div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3"><div class="text-xs text-[var(--muted-foreground)]">前綴回退</div><div class="text-xl font-bold tabular-nums text-[var(--warning)]">${stats.prefix + stats.mainClass}</div></div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3"><div class="text-xs text-[var(--muted-foreground)]">無法辨識</div><div class="text-xl font-bold tabular-nums text-[var(--error)]">${stats.unmatched}</div></div>`;
+      document.getElementById('batch-tbody').innerHTML = results.map((r) => {
+        const p = r.primary;
+        const formula = r.synthesisSteps && r.synthesisSteps.length
+          ? r.synthesisSteps.map((s) => `${s.source}(${s.label})`).join(' + ')
+          : r.legacyNotice
+            ? `舊版 → ${r.legacyNotice.modernCode}`
+            : (r.candidates || []).slice(1, 3).map((c) => `${c.targetCode} ${c.targetName}`).join('；');
+        return `<tr class="hover:bg-[var(--background)]">
+          <td class="py-2.5 px-3 code-badge font-semibold whitespace-nowrap">${esc(r.inputCode)}</td>
+          <td class="py-2.5 px-3 text-[var(--muted-foreground)] max-w-[180px] truncate">${esc(r.extraLabel || '—')}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap">${matchBadgeHtml(r.matchType)}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap">${p ? `<button type="button" class="copy-btn code-badge font-bold text-[var(--primary)] hover:underline cursor-pointer" data-copy="${esc(p.callNumberPreview)}">${esc(p.callNumberPreview)}</button>` : '—'}</td>
+          <td class="py-2.5 px-3">${p ? esc(p.targetName) : '<span class="text-[var(--muted-foreground)]">請人工核對</span>'}</td>
+          <td class="py-2.5 px-3 text-xs text-[var(--muted-foreground)]">${esc(formula || '—')}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    document.getElementById('batch-run').addEventListener('click', runBatch);
+    batchCsvBtn.addEventListener('click', () => {
+      if (!lastBatchResults.length) return;
+      downloadFile('classification_converted_v2.csv', converter.exportBatchToCsv(lastBatchResults), 'text/csv;charset=utf-8');
+      showToast('已匯出 CSV 檔案');
+    });
+    batchJsonBtn.addEventListener('click', () => {
+      if (!lastBatchResults.length) return;
+      const clean = lastBatchResults.map((r) => ({
+        input: r.inputCode, label: r.extraLabel, direction: r.direction, matchType: r.matchType,
+        targetCode: r.primary?.targetCode || null, targetName: r.primary?.targetName || null,
+        callNumberPreview: r.primary?.callNumberPreview || null,
+        synthesisSteps: r.synthesisSteps || [], legacyNotice: r.legacyNotice || null
+      }));
+      downloadFile('classification_converted_v2.json', JSON.stringify(clean, null, 2), 'application/json;charset=utf-8');
+      showToast('已匯出 JSON 檔案');
+    });
+
+    // ==================== 分頁 4：分類樹與細目瀏覽 ====================
+    const browseFilter = document.getElementById('browse-filter');
+    document.getElementById('browse-sys-ccl').addEventListener('click', () => {
+      browseSystem = 'ccl'; browseSelectedClass = '7';
+      document.getElementById('browse-sys-ccl').setAttribute('aria-pressed', 'true');
+      document.getElementById('browse-sys-clc').setAttribute('aria-pressed', 'false');
+      document.getElementById('browse-layer-bar').classList.remove('hidden');
+      renderBrowse();
+    });
+    document.getElementById('browse-sys-clc').addEventListener('click', () => {
+      browseSystem = 'clc'; browseSelectedClass = 'T';
+      document.getElementById('browse-sys-ccl').setAttribute('aria-pressed', 'false');
+      document.getElementById('browse-sys-clc').setAttribute('aria-pressed', 'true');
+      document.getElementById('browse-layer-bar').classList.add('hidden');
+      renderBrowse();
+    });
+    document.querySelectorAll('.layer-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        browseLayerFilter = btn.dataset.layer;
+        document.querySelectorAll('.layer-pill').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-[var(--primary)]', active);
+          b.classList.toggle('text-[var(--primary-foreground)]', active);
+          b.classList.toggle('border-[var(--primary)]', active);
+          b.classList.toggle('bg-[var(--background)]', !active);
+          b.classList.toggle('text-[var(--foreground)]', !active);
+          b.classList.toggle('border-[var(--border)]', !active);
+        });
+        renderBrowseEntries();
+      });
+    });
+    browseFilter.addEventListener('input', renderBrowseEntries);
+
+    function renderBrowse() {
+      const strip = document.getElementById('browse-main-classes');
+      strip.innerHTML = browseSystem === 'clc'
+        ? MERGED_DATASET.clcMainClasses.map((mc) => `<button type="button" class="class-pill px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer transition" data-class="${esc(mc.code)}" aria-pressed="${browseSelectedClass === mc.code ? 'true' : 'false'}"><span class="code-badge font-bold mr-1">${esc(mc.code)}</span>${esc(mc.short)}</button>`).join('')
+        : MERGED_DATASET.cclMainClasses.map((mc) => `<button type="button" class="class-pill px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer transition" data-class="${esc(mc.prefix)}" aria-pressed="${browseSelectedClass === mc.prefix ? 'true' : 'false'}"><span class="code-badge font-bold mr-1">${esc(mc.code)}</span>${esc(mc.short)}</button>`).join('');
+      strip.querySelectorAll('[data-class]').forEach((b) => b.addEventListener('click', () => { browseSelectedClass = b.dataset.class; renderBrowse(); }));
+      renderBrowseEntries();
+    }
+
+    function renderBrowseEntries() {
+      const q = normalizeText(browseFilter.value);
+      const all = converter.getAllEntries();
+      let list = [];
+      let title = '';
+
+      if (browseSystem === 'clc') {
+        const mc = MERGED_DATASET.clcMainClasses.find((x) => x.code === browseSelectedClass);
+        title = mc ? `${mc.code} ${mc.name}` : browseSelectedClass;
+        const seen = new Set();
+        list = all
+          .filter((e) => e.clc.startsWith(browseSelectedClass))
+          .filter((e) => { const k = `${e.clc}|${e.ccl}`; if (seen.has(k)) return false; seen.add(k); return true; })
+          .sort((a, b) => a.clc.localeCompare(b.clc));
+      } else {
+        const mc = MERGED_DATASET.cclMainClasses.find((x) => x.prefix === browseSelectedClass);
+        title = mc ? `${mc.code} ${mc.name}` : browseSelectedClass;
+        const seen = new Set();
+        list = all
+          .filter((e) => e.ccl.startsWith(browseSelectedClass))
+          .filter((e) => { if (seen.has(e.ccl)) return false; seen.add(e.ccl); return true; })
+          .filter((e) => {
+            if (browseLayerFilter === 'unit') return !e.ccl.includes('.');
+            if (browseLayerFilter === 'decimal') return e.ccl.includes('.');
+            return true;
+          })
+          .sort((a, b) => a.ccl.localeCompare(b.ccl));
+      }
+
+      if (q) list = list.filter((e) => normalizeText(`${e.clc} ${e.clcName} ${e.ccl} ${e.cclName} ${(e.keywords || []).join(' ')}`).includes(q));
+      document.getElementById('browse-class-header').innerHTML = `<span class="text-xs sm:text-sm font-semibold">${esc(title)}</span><span class="text-xs text-[var(--muted-foreground)] tabular-nums">共 ${list.length} 個類目</span>`;
+      const box = document.getElementById('browse-entries');
+      if (!list.length) { box.innerHTML = `<div class="p-5 text-xs text-[var(--muted-foreground)] text-center">此篩選條件下無符合類目</div>`; return; }
+
+      box.innerHTML = list.map((e) => {
+        const lC = browseSystem === 'clc' ? e.clc : e.ccl;
+        const lN = browseSystem === 'clc' ? e.clcName : e.cclName;
+        const rC = browseSystem === 'clc' ? e.ccl : e.clc;
+        const rN = browseSystem === 'clc' ? e.cclName : e.clcName;
+        const rS = browseSystem === 'clc' ? '台灣' : '中圖法';
+        const isDec = browseSystem === 'ccl' && e.ccl.includes('.');
+        const auxTags = browseSystem === 'ccl' && !isDec
+          ? [
+              e.formZero === 'strip' ? '總論去零' : '',
+              (e.aux || []).includes('litGenre') ? '文學文體複分' : '',
+              (e.aux || []).includes('region') ? '世界分國複分' : '',
+              (e.aux || []).includes('period') ? '中國時代複分' : ''
+            ].filter(Boolean)
+          : [];
+        return `<div class="px-4 py-3 hover:bg-[var(--background)] transition flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${isDec ? 'pl-7' : ''}">
+          <div class="flex flex-wrap items-baseline gap-2 min-w-0">
+            <button type="button" class="inline-lookup code-badge text-sm font-bold text-[var(--primary)] hover:underline shrink-0 cursor-pointer" data-val="${esc(lC)}">${esc(lC)}</button>
+            <span class="text-xs sm:text-sm font-medium">${esc(lN)}</span>
+            ${auxTags.map((t) => `<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">${esc(t)}</span>`).join('')}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs text-[var(--muted-foreground)]">${rS}：</span>
+            <button type="button" class="inline-lookup code-badge text-xs sm:text-sm font-semibold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 cursor-pointer" data-val="${esc(rC)}">${esc(rC)} ${esc(rN)}</button>
+            <button type="button" class="copy-btn text-xs px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-copy="${esc(rC)}">複製</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== 分頁 5：自訂對照表 ====================
+    document.getElementById('custom-add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const clc = document.getElementById('c-clc').value.trim();
+      const ccl = document.getElementById('c-ccl').value.trim();
+      if (!clc || !ccl) return;
+      customRules.unshift({
+        id: `custom-${Date.now()}`,
+        clc, ccl,
+        clcName: document.getElementById('c-clc-name').value.trim() || clc,
+        cclName: document.getElementById('c-ccl-name').value.trim() || ccl,
+        keywords: document.getElementById('c-keywords').value.split(/[,，、;]+/).map((s) => s.trim()).filter(Boolean),
+        note: document.getElementById('c-note').value.trim()
+      });
+      saveCustomRules();
+      e.target.reset();
+      showToast(`已新增自訂規則：${clc} ⇄ ${ccl}`);
+    });
+
+    function importCustomText(text) {
+      try {
+        const parsed = ClassificationConverter.parseCustomImport(text);
+        if (!parsed.length) { showToast('未偵測到有效的對照規則'); return; }
+        customRules = [...parsed, ...customRules];
+        saveCustomRules();
+        showToast(`成功匯入 ${parsed.length} 條自訂規則`);
+      } catch (err) { showToast(`匯入失敗：${err.message}`); }
+    }
+
+    document.getElementById('custom-import-btn').addEventListener('click', () => {
+      const ta = document.getElementById('custom-import-text');
+      importCustomText(ta.value); ta.value = '';
+    });
+    document.getElementById('custom-import-file').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => importCustomText(String(r.result || ''));
+      r.readAsText(file, 'UTF-8');
+      e.target.value = '';
+    });
+    document.getElementById('export-all-json').addEventListener('click', () => {
+      downloadFile('clc_ccl_mappings_v2.json', JSON.stringify({ ...MERGED_DATASET, entries: converter.getAllEntries() }, null, 2), 'application/json;charset=utf-8');
+      showToast('已匯出完整 JSON 對照庫');
+    });
+    document.getElementById('export-all-csv').addEventListener('click', () => {
+      const rows = [['clc', 'clcName', 'ccl', 'cclName', 'keywords', 'note']];
+      for (const e of converter.getAllEntries()) rows.push([e.clc, e.clcName, e.ccl, e.cclName, (e.keywords || []).join(';'), e.note || '']);
+      downloadFile('clc_ccl_mappings_v2.csv', '\uFEFF' + rows.map((r) => r.map(escapeCsvCell).join(',')).join('\n'), 'text/csv;charset=utf-8');
+      showToast('已匯出完整 CSV 對照庫');
+    });
+    document.getElementById('custom-clear-all').addEventListener('click', () => {
+      customRules = []; saveCustomRules(); showToast('已清空所有自訂規則');
+    });
+
+    function renderCustomList() {
+      const list = document.getElementById('custom-list');
+      document.getElementById('custom-clear-all').classList.toggle('hidden', customRules.length === 0);
+      if (!customRules.length) {
+        list.innerHTML = `<div class="p-5 text-xs text-[var(--muted-foreground)] text-center">尚未新增自訂規則；您可在上方表單新增或批次匯入專屬對照表。</div>`;
+        return;
+      }
+      list.innerHTML = customRules.map((r, idx) => `
+        <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="code-badge font-bold text-[var(--primary)]">${esc(r.clc)}</span>
+            <span>${esc(r.clcName || '')}</span>
+            <span class="text-[var(--muted-foreground)]">⇄</span>
+            <span class="code-badge font-bold text-[var(--primary)]">${esc(r.ccl)}</span>
+            <span>${esc(r.cclName || '')}</span>
+            ${r.note ? `<span class="text-xs text-[var(--muted-foreground)]">（${esc(r.note)}）</span>` : ''}
+          </div>
+          <button type="button" class="delete-custom-btn text-xs text-[var(--error)] hover:underline cursor-pointer" data-idx="${idx}">刪除</button>
+        </div>`).join('');
+      list.querySelectorAll('.delete-custom-btn').forEach((b) => b.addEventListener('click', () => {
+        customRules.splice(Number(b.dataset.idx), 1); saveCustomRules(); showToast('已刪除自訂規則');
+      }));
+    }
+
+    // ==================== 啟動初始狀態 ====================
+    updateHeaderStats();
+    renderHistory();
+    renderLookupEmptyState();
+  </script>
+</body>
+</html>

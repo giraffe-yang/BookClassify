@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "version": "2.0.0",
+    "description": "台灣《中文圖書分類法（2007年版）》與中國《中圖法（第五版）》複分規則對照表"
+  },
+  "formSubdivisions": [
+    {
+      "cclCode": "01",
+      "cclStrip": "1",
+      "name": "哲學、理論、方法論",
+      "clcCode": "-0",
+      "clcName": "理論與方法論",
+      "note": "學科之哲學基礎、原理與研究方法"
+    },
+    {
+      "cclCode": "02",
+      "cclStrip": "2",
+      "name": "便覽、手冊、指南、圖表",
+      "clcCode": "-62",
+      "clcName": "手冊、指南、名錄",
+      "note": "工具手冊、操作指南、參考便覽"
+    },
+    {
+      "cclCode": "03",
+      "cclStrip": "3",
+      "name": "教育、研究法、教學法",
+      "clcCode": "-4",
+      "clcName": "教育與普及",
+      "note": "學科教學、課程與研究方法"
+    },
+    {
+      "cclCode": "04",
+      "cclStrip": "4",
+      "name": "辭典、詞彙、百科、表解",
+      "clcCode": "-61",
+      "clcName": "名詞術語、詞典、百科全書",
+      "note": "專科辭典、名詞對照與表解"
+    },
+    {
+      "cclCode": "05",
+      "cclStrip": "5",
+      "name": "期刊、雜誌、年鑑",
+      "clcCode": "-55",
+      "clcName": "連續性出版物（期刊、年鑑）",
+      "altClc": ["-54"],
+      "note": "專科期刊與年鑑（中圖法年鑑為 -54，期刊為 -55）"
+    },
+    {
+      "cclCode": "06",
+      "cclStrip": "6",
+      "name": "機關、學會、團體、會議",
+      "clcCode": "-2",
+      "clcName": "機關、團體、會議",
+      "note": "學術團體、協會與研討會組織"
+    },
+    {
+      "cclCode": "07",
+      "cclStrip": "7",
+      "name": "論文集、演講集、評論集",
+      "clcCode": "-53",
+      "clcName": "論文集、全集、選集",
+      "note": "專題論文集、會議錄、演講合集"
+    },
+    {
+      "cclCode": "08",
+      "cclStrip": "8",
+      "name": "叢書、全書、史料、目錄",
+      "clcCode": "-51",
+      "clcName": "叢書、文集",
+      "note": "專科叢書與參考資料彙編"
+    },
+    {
+      "cclCode": "09",
+      "cclStrip": "9",
+      "name": "歷史、現況、區域概況、傳記",
+      "clcCode": "-09",
+      "clcName": "歷史、現狀",
+      "supportsRegion": true,
+      "note": "學科發展史或各國現況；後方可再依世界分國表細分（如 520.931 日本教育）"
+    }
+  ],
+  "literatureGenres": [
+    {
+      "cclSuffix": "1",
+      "name": "詩歌、韻文",
+      "clcSuffix": ".2",
+      "clcName": "詩歌、韻文"
+    },
+    {
+      "cclSuffix": "2",
+      "name": "戲劇、劇本",
+      "clcSuffix": ".3",
+      "clcName": "戲劇文學"
+    },
+    {
+      "cclSuffix": "3",
+      "name": "散文、隨筆",
+      "clcSuffix": ".6",
+      "clcName": "散文"
+    },
+    {
+      "cclSuffix": "4",
+      "name": "書信、日記",
+      "clcSuffix": ".65",
+      "clcName": "雜著、書信"
+    },
+    {
+      "cclSuffix": "5",
+      "name": "小說",
+      "clcSuffix": ".4",
+      "clcName": "小說"
+    },
+    {
+      "cclSuffix": "55",
+      "name": "短篇小說",
+      "clcSuffix": ".44",
+      "clcName": "短篇小說"
+    },
+    {
+      "cclSuffix": "57",
+      "name": "現代長篇小說",
+      "clcSuffix": ".45",
+      "clcName": "現代與當代小說"
+    },
+    {
+      "cclSuffix": "59",
+      "name": "類型小說（推理、科幻、奇幻）",
+      "clcSuffix": ".45",
+      "clcName": "當代類型小說"
+    },
+    {
+      "cclSuffix": "6",
+      "name": "演說",
+      "clcSuffix": ".6",
+      "clcName": "演說與散文"
+    },
+    {
+      "cclSuffix": "7",
+      "name": "諷刺與幽默小品",
+      "clcSuffix": ".65",
+      "clcName": "小品與雜著"
+    },
+    {
+      "cclSuffix": "8",
+      "name": "雜著與作品選集",
+      "clcSuffix": ".1",
+      "clcName": "作品綜合集"
+    },
+    {
+      "cclSuffix": "9",
+      "name": "兒童文學",
+      "clcSuffix": ".8",
+      "clcName": "兒童文學"
+    }
+  ],
+  "worldRegions": [
+    { "cclCode": "2", "name": "中國", "clcCode": "2", "clcName": "中國" },
+    { "cclCode": "31", "name": "日本", "clcCode": "313", "clcName": "日本" },
+    { "cclCode": "32", "name": "韓國", "clcCode": "312", "clcName": "韓國（朝鮮）" },
+    { "cclCode": "33", "name": "台灣", "clcCode": "258", "clcName": "台灣地區" },
+    { "cclCode": "34", "name": "菲律賓與東南亞", "clcCode": "33", "clcName": "東南亞" },
+    { "cclCode": "35", "name": "中南半島（越南、泰國等）", "clcCode": "333", "clcName": "中南半島" },
+    { "cclCode": "37", "name": "印度與南亞", "clcCode": "351", "clcName": "印度" },
+    { "cclCode": "38", "name": "中東與西亞", "clcCode": "37", "clcName": "西亞" },
+    { "cclCode": "41", "name": "英國", "clcCode": "561", "clcName": "英國" },
+    { "cclCode": "42", "name": "法國", "clcCode": "565", "clcName": "法國" },
+    { "cclCode": "43", "name": "德國", "clcCode": "516", "clcName": "德國" },
+    { "cclCode": "44", "name": "奧地利與瑞士", "clcCode": "521", "clcName": "中歐" },
+    { "cclCode": "45", "name": "義大利", "clcCode": "546", "clcName": "義大利" },
+    { "cclCode": "46", "name": "西班牙與葡萄牙", "clcCode": "551", "clcName": "西班牙" },
+    { "cclCode": "47", "name": "荷蘭、比利時與北歐", "clcCode": "53", "clcName": "北歐與低地國" },
+    { "cclCode": "48", "name": "俄羅斯", "clcCode": "512", "clcName": "俄羅斯" },
+    { "cclCode": "52", "name": "美國", "clcCode": "712", "clcName": "美國" },
+    { "cclCode": "53", "name": "加拿大", "clcCode": "711", "clcName": "加拿大" },
+    { "cclCode": "55", "name": "拉丁美洲", "clcCode": "73", "clcName": "拉丁美洲" },
+    { "cclCode": "6", "name": "非洲", "clcCode": "4", "clcName": "非洲" },
+    { "cclCode": "71", "name": "澳洲與紐西蘭", "clcCode": "611", "clcName": "澳大利亞" }
+  ],
+  "chinaPeriods": [
+    { "cclCode": "1", "name": "先秦（上古）", "clcCode": "22", "clcName": "先秦" },
+    { "cclCode": "2", "name": "秦漢魏晉六朝", "clcCode": "23", "clcName": "秦漢魏晉南北朝" },
+    { "cclCode": "3", "name": "隋唐五代", "clcCode": "24", "clcName": "隋唐五代" },
+    { "cclCode": "4", "name": "宋代", "clcCode": "244", "clcName": "宋代" },
+    { "cclCode": "5", "name": "遼金元", "clcCode": "246", "clcName": "遼金元" },
+    { "cclCode": "6", "name": "明代", "clcCode": "248", "clcName": "明代" },
+    { "cclCode": "7", "name": "清代", "clcCode": "249", "clcName": "清代" },
+    { "cclCode": "8", "name": "民國與現代", "clcCode": "26", "clcName": "近現代" }
+  ],
+  "legacyCclMap": [
+    {
+      "legacy": "673.2",
+      "modern": "733",
+      "note": "賴永祥舊版將台灣史地列於中國方志 673.2；國圖 2007 年版已獨立移至 733（台灣史地）。"
+    },
+    {
+      "legacy": "673.29",
+      "modern": "733.9",
+      "note": "舊版台灣遊記為 673.29，2007 年版已移至 733.9。"
+    },
+    {
+      "legacy": "673.25",
+      "modern": "733.7",
+      "note": "舊版台灣縣市方志為 673.25，2007 年版已移至 733.7。"
+    },
+    {
+      "legacy": "471.5",
+      "modern": "312.9",
+      "note": "早期館藏將電子計算機/電腦硬體置於 471.5，2007 年版多數電腦軟體與資訊科學集中於 312.9。"
+    },
+    {
+      "legacy": "005.1",
+      "modern": "005",
+      "note": "舊版三民主義細目 005.1 併入 005 革命文庫與中山思想類。"
+    }
+  ]
+}

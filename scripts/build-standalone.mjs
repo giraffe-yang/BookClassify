@@ -67,6 +67,10 @@ const STANDALONE_THEME_CSS = `<style>
   </style>`;
 
 const standaloneHtml = template
+  .replace(
+    'https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js',
+    'https://cdn.tailwindcss.com'
+  )
   .replace('<!-- __STANDALONE_THEME_FALLBACK__ -->', STANDALONE_THEME_CSS)
   .replace('/* __DATASET_JSON__ */', datasetJson)
   .replace('/* __CONVERTER_ENGINE__ */', converterSrc);
